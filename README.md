@@ -1,14 +1,40 @@
-![VESTIGE • Case 001 • The Midnight Breach • Floor plan of the finance office](docs/scene.svg)
+![VESTIGE — The Midnight Breach. A transfer of 842 MB from PC-04 to VX-8821.](docs/case/title.svg)
 
 # VESTIGE
 
-**Who was sitting at PC-04 when 842 MB of confidential data left the company?**
+**02:34 AM. A confidential archive just left Nexora’s finance office.** The computer says Ali Khan did it. You have one shift to find out whether the computer is telling the whole story.
 
-At 02:34, a transfer finished under Ali Khan’s account. Five employees had access to the building. Your job is to establish who used the workstation, which USB drive received the archive, and whether the evidence supports an accusation.
+[**Play the case ↓**](#choose-your-first-lead)　 ·　 [Download Windows x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
 
-VESTIGE is a native **C++17 desktop application for Windows x64**. It combines a fictional investigation with local tools for inspecting files, comparing hashes, recording research and protecting exported reports.
+## Choose your first lead
 
-**[Download the Windows demo](https://github.com/Badarulnisa/VESTIGE/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)** · [Try the case here](#try-the-case-here) · [USB Vault](#usb-vault) · [Explore the C++](#inside-the-project) · [Build and test](#build-and-test)
+Click a card to open its case file. Follow the links between locations, question the staff and submit a verdict. **Remember three exhibit numbers** as you go. You’ll need evidence of the operator, the device assignment and the completed transfer.
+
+[<img src="docs/case/terminal.svg" width="32%" alt="01 — Read the PC-04 logs">](docs/case/logs.md) [<img src="docs/case/device.svg" width="32%" alt="02 — Trace the USB drive">](docs/case/drive.md) [<img src="docs/case/camera.svg" width="32%" alt="03 — Review CCTV footage">](docs/case/cctv.md)
+
+**[01 · Workstation](docs/case/logs.md)**　 /　 **[02 · USB drive](docs/case/drive.md)**　 /　 **[03 · Cameras](docs/case/cctv.md)**
+
+<details>
+<summary><strong>Open floor plan</strong>　·　Two more search locations</summary>
+
+![Finance floor plan with cabinet 05 at left and door 04 at right](docs/scene.svg)
+
+[**04 · Check the east door**](docs/case/door.md)　 ·　 [**05 · Search the cabinet**](docs/case/cabinet.md)
+
+</details>
+
+<details>
+<summary><strong>Request a hint</strong>　·　No suspect names</summary>
+
+The login tells you which account was active. The camera tells you who was seated there. Follow the drive **serial number** between the transfer log and equipment register. An assigned drive letter can change.
+
+</details>
+
+> **[Enter the interview room →](docs/case/interviews.md)**　 ·　 **[Ready to accuse someone? →](docs/case/verdict.md)**
+
+This short mystery runs through links and expandable files on GitHub. You keep track of your own clues. The [native C++17 game](#run-the-demo) tracks your investigation, saves progress, replays events and generates a case report.
+
+---
 
 ## Run the demo
 
@@ -34,75 +60,6 @@ ee6a26f6f143f0e1ea0ad2c46eeba191e596516b24a08c21d5f867adbb0cf677
 ```
 
 A matching hash checks that the downloaded bytes match this version. It does not authenticate the publisher.
-
-</details>
-
-## Try the case here
-
-Open the evidence drawers in any order. Decide what each record proves before reading the next one. This short exercise works inside the README. The Windows app tracks your choices, links and verdict.
-
-<details>
-<summary><strong>01 · Workstation</strong> — Whose account was active?</summary>
-
-**02:10 · PC-04** — A local session resumed under `ALI.K`. At 02:21 the acquisition archive was opened.
-
-The log establishes the account and computer. Can you place the account owner at the keyboard?
-
-</details>
-
-<details>
-<summary><strong>02 · Removable media</strong> — Where did the archive go?</summary>
-
-**02:15 · PC-04** — A removable drive appeared as `E:` with serial `VX-8821`.
-
-**02:34 · File audit** — The transfer of 842 MB to `VX-8821` completed. Look for that serial in the cabinet before deciding who held the drive.
-
-</details>
-
-<details>
-<summary><strong>03 · Cameras</strong> — Who was in the room? Contains a major clue.</summary>
-
-**23:58 · Previous evening** — Ali left through the lobby.
-
-**01:52 · East corridor** — Sara Malik entered the finance office.
-
-**02:33 · Finance office** — Frame 2771 shows Sara at PC-04 with the transfer dialog open. Compare the time with the completion event.
-
-</details>
-
-<details>
-<summary><strong>04 · East door</strong> — Does a badge identify its holder?</summary>
-
-**01:45 · Access control** — Badge `S-02`, assigned to Sara Malik, opened the door. A badge can be borrowed. The corridor observation provides a separate check.
-
-</details>
-
-<details>
-<summary><strong>05 · Cabinet</strong> — Who signed for the drive?</summary>
-
-**18:30 · Previous evening** — Sara Malik signed out `VX-8821`. The register shows no return before the incident. A staff message also suggests a possible motive. Which of those two records links her directly to the device?
-
-</details>
-
-<details>
-<summary><strong>Interview challenge</strong> — Spot the contradiction</summary>
-
-Sara says she left at nine and never came back. Open **Interviews → Sara Malik → Begin interview**, then collect the east corridor record from camera marker **03**. The overview flags the contradiction regardless of which action you performed first.
-
-</details>
-
-<details>
-<summary><strong>Reveal the verdict and the three required exhibits</strong></summary>
-
-Select **Sara Malik** under **Submit verdict** and cite these records.
-
-| Exhibit | Establishes |
-|---|---|
-| EV-11 · Office workstation | Sara was at PC-04 while the transfer dialog was open. |
-| EV-08 · Equipment register | The destination drive was issued to Sara. |
-| EV-05 · Transfer completed | The archive reached that drive. |
-
-The case uses a fixed rule for these three exhibits and the selected suspect. Extra citations are allowed. A correct verdict earns **Detective**. Collect all 12 exhibits and interview all five suspects for **Lead investigator**.
 
 </details>
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#26323b" fill="none" opacity=".58"/></pattern><pattern id="scan" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H5" stroke="#000" opacity=".25"/></pattern></defs>
+<rect width="100%" height="100%" fill="#0d1318"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g font-family="DejaVu Sans Mono,Consolas,monospace" fill="#b5c6ca"><path d="M22 56V22H56M1144 22H1178V56M1178 344V378H1144M56 378H22V344" stroke="#72858a" fill="none" stroke-width="2"/>
+<path d="M56 54l15 27 15-27M67 54l4 9 4-9" fill="none" stroke="#ffc16d" stroke-width="4"/>
+<g stroke-linejoin="round" stroke-width="2" stroke="#65838c" fill="#26343c">
+<path d="M625 273L912 151 1151 256 865 380Z" fill="#172129"/>
+<path d="M625 273v10l240 106 286-123v-10L865 380Z" fill="#0b1217"/>
+<path d="M798 230l48-20 82 34-50 22Z"/><path d="M846 195v33l35 15v-31Z"/>
+<path d="M748 46l231 95v128l-231-97Z" fill="#26363e"/>
+<path d="M748 46l13-6 230 95-12 6M979 269l12-6V135" fill="#162129"/>
+<g transform="matrix(1 .415 0 1 758 60)"><rect width="210" height="104" fill="#0a1014" stroke="#6f9899"/>
+<path d="M12 13h22m5 0h56M12 24h43m9 0h43M12 35h9m6 0h51M12 46h24m5 0h83" stroke="#78b9aa" stroke-width="4"/>
+<text x="11" y="76" font-size="16" fill="#ffc16d" stroke="none">COPY  /  842 MB</text>
+<path d="M12 89H195" stroke="#39434a" stroke-width="5"/><path d="M12 89H195" stroke="#ffc16d" stroke-width="5" stroke-dasharray="183"><animate attributeName="stroke-dashoffset" values="183;0;0" keyTimes="0;0.78;1" dur="6s" repeatCount="indefinite"/></path>
+<rect width="210" height="104" fill="url(#scan)" stroke="none"/></g>
+<path d="M688 279l65-26 123 52-65 28Z" fill="#131e25"/>
+<path d="M710 280l100 43m-88-48 100 43m-87-48 100 43m-86-48 99 43" stroke="#6f8588" stroke-width="4" stroke-dasharray="7 4"/>
+<path d="M997 233q40 13 0 32l-56 24" stroke="#ffc16d" stroke-dasharray="6 4" fill="none"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M912 297l49-22 31 12-50 23Z" fill="#694527" stroke="#ffc16d"/><path d="M912 297v9l30 14 50-24v-9l-50 23v10" fill="#41311e" stroke="#eaaa59"/>
+<path d="M946 296l66 28h117M832 53l53-25h120" stroke="#b88852" fill="none" stroke-width="1"/>
+</g><text x="106" y="73" font-size="17" fill="#ffc16d" >NEXORA   /   INCIDENT 001</text><text x="52" y="183" font-size="104" fill="#edf3ee" font-family="Arial, sans-serif" font-weight="bold" >VESTIGE</text><text x="57" y="230" font-size="32" fill="#ffc16d" font-family="Arial, sans-serif" font-weight="bold" >THE MIDNIGHT BREACH</text><text x="58" y="281" font-size="17" fill="#b5c6ca" >17 DEC 2026    /    02:34 AM    /    FINANCE</text><text x="58" y="344" font-size="17" fill="#89ddbd" >05 SUSPECTS   •   12 EXHIBITS   •   01 VERDICT</text><text x="1016" y="34" font-size="16" fill="#ffc16d" >PC-04</text><text x="1028" y="349" font-size="16" fill="#ffc16d" >VX-8821</text></g></svg>
