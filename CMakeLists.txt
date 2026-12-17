@@ -20,3 +20,5 @@ endif()
 add_test(NAME Investigation COMMAND CaseTests)
 add_test(NAME ConsolePlaythrough COMMAND ${CMAKE_COMMAND}
   -DAPP=$<TARGET_FILE:VestigeConsole> -P ${CMAKE_CURRENT_SOURCE_DIR}/ConsoleTest.cmake)
+add_executable(CampaignTests CampaignTests.cpp Campaign.hpp Story.hpp)
+add_test(NAME CampaignPaths COMMAND CampaignTests)

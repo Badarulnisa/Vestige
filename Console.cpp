@@ -1,5 +1,6 @@
 // Terminal frontend. All case state and verdict rules live in Investigation.hpp.
 #include "Investigation.hpp"
+#include "Session.hpp"
 #include <codecvt>
 #include <filesystem>
 #include <fstream>
@@ -340,8 +341,29 @@ int main()
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    ConsoleGame app;
-    app.run();
+    std::string line;
+    while (true)
+    {
+        std::cout << "\nV E S T I G E     /     CASE FILES\n\n1   The Black Ledger  /  Story "
+                     "campaign\n2   Classic  /  The Midnight Breach\n0   Exit\n> ";
+        if (!std::getline(std::cin, line) || line == "0")
+            break;
+        if (line == "2")
+        {
+            ConsoleGame app;
+            app.run();
+        }
+        else if (line == "1")
+        {
+            ledger::Session session(ledger::Session::home());
+            do
+            {
+                std::cout << "\n" << session.screen() << "\n> ";
+                if (!std::getline(std::cin, line))
+                    break;
+            } while (session.submit(line));
+        }
+    }
 #ifdef _WIN32
     if (input)
         SetConsoleCP(input);

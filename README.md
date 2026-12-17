@@ -2,6 +2,18 @@
 
 # VESTIGE
 
+## The Black Ledger · Play Act I
+
+At 03:17 Zain finds a dismissal notice printed **before** the first incident report. Direct the inquiry through four connected chapters. Interview witnesses, challenge statements with records, solve forensic puzzles and decide which leads to protect. Ayesha can follow a lead while you work.
+
+**[Windows console](demo/VestigeConsole-x64.zip)** · **[Windows desktop](demo/VESTIGE-Windows-x64.zip)** · [Controls](PLAY.txt) · [Game design](GAME_DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_ROADMAP.md) · [Decisions](DECISIONS.md) · [Writer spoilers](STORY_BIBLE.md)
+
+Extract either ZIP. In the console choose **1**, or click **Story campaign** in the desktop toolbar. Both versions take typed commands. Choose **1** for Rookie. Read record **1**, question witness **7**, then enter `7 1`. Use `?` for help. Campaign saves and reports live in `%LOCALAPPDATA%\Vestige\Ledger`. Close one edition before continuing in the other.
+
+Act I is playable. Acts II to V are planned. The original Classic exercise below shares some clues with the campaign. Play the campaign first to avoid spoilers.
+
+## Classic · The Midnight Breach
+
 **02:34 AM. A confidential archive just left Nexora’s finance office.** The audit log names Ali Khan’s account. Can you prove who was at the keyboard?
 
 [**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Console edition](#console-edition) · [Download GUI x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
@@ -59,18 +71,18 @@ Follow a USB clue from the crime scene to the verdict screen. The **19-second lo
 | [![The attached device record identifies VX-8821 on PC-04](docs/desktop/usb-record.png)](docs/desktop/usb-record.png) | [![Ali explains that he left his workstation signed in](docs/desktop/interview.png)](docs/desktop/interview.png) |
 | Read the serial number before checking the equipment register. | Compare Ali’s statement with the time his session resumed. |
 
-*Select a still to enlarge it. These previews were rendered from the [C++ layout code](Desktop.cpp) using substitute fonts. Spacing may vary on Windows.*
+*Select a still to enlarge it. These Classic previews predate the Story campaign toolbar button and were rendered from the [C++ layout code](Desktop.cpp) using substitute fonts. Spacing may vary on Windows.*
 
 ## Console edition
 
-Play the complete Midnight Breach investigation from the terminal. Both interfaces use [Investigation.hpp](Investigation.hpp) and share the same save format. The desktop edition also includes USB Vault, file inspection, the OSINT journal and case creator.
+Play the complete Midnight Breach investigation from the terminal. Classic uses [Investigation.hpp](Investigation.hpp) and .vcase saves. Story mode uses [Campaign.hpp](Campaign.hpp) and separate .ledger saves. The desktop edition also includes USB Vault, file inspection, the OSINT journal and case creator.
 
 **[Download the Windows console ZIP](demo/VestigeConsole-x64.zip)** or run these commands from an existing clone in PowerShell. No CMake installation is needed for the packaged game.
 
 ```powershell
 git pull --ff-only
-Expand-Archive -LiteralPath .\demo\VestigeConsole-x64.zip -DestinationPath .\console-demo
-Set-Location .\console-demo
+Expand-Archive -LiteralPath .\demo\VestigeConsole-x64.zip -DestinationPath .\ledger-console
+Set-Location .\ledger-console
 .\VestigeConsole.exe
 ```
 
@@ -92,14 +104,14 @@ At 02:34 someone copied 842 MB from PC-04. Identify the operator.
 Choice >
 ```
 
-Choose **1** to start investigating. For a short presentation, choose **10** and enter `Rehearsal.vcase`. Select **9** to save progress under a new name. Choose **8** to print or export the report. Saves and reports are plaintext.
+Choose **2** at launch to reach the Classic menu shown above, then **1** to investigate. For a short presentation, choose **10** and enter `Rehearsal.vcase`. Select **9** to save progress under a new name. Choose **8** to print or export the report. Saves and reports are plaintext.
 
 The console ZIP contains an unsigned Windows x64 build. The playthrough was tested on Linux. Windows runtime verification is pending.
 
 SHA-256 of the console ZIP
 
 ```text
-5fc4108ca130e4b097f0e268ff94b526a3375d647e1b70fcfde45da7267f7b62
+2b51d1f58d50ac0e4e9f5f209c1c3e2d31d7014b810f22aec47ddc4fe16ef724
 ```
 
 ### Plain text output
@@ -156,7 +168,7 @@ Get-FileHash .\VESTIGE-Windows-x64.zip -Algorithm SHA256
 Expected SHA-256 for the packaged demo
 
 ```text
-ee6a26f6f143f0e1ea0ad2c46eeba191e596516b24a08c21d5f867adbb0cf677
+b70498edf13fe674a84d8c900973bb5ebe1a42272f430d5fd1a7c7f917b0e548
 ```
 
 A matching hash checks that the downloaded bytes match this version. It does not authenticate the publisher.

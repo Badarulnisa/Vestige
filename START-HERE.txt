@@ -1,3 +1,6 @@
+For The Black Ledger, use Story campaign in the toolbar and see PLAY.txt.
+The walkthrough below applies to Classic and contains spoilers.
+
 VESTIGE   /   DIGITAL FORENSICS WORKSTATION
 C++17 OOP lab     |     Windows 10 or 11, x64     |     Offline
 

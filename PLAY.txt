@@ -1,0 +1,44 @@
+VESTIGE   /   THE BLACK LEDGER   /   ACT I
+
+Extract the archive before playing. The Windows x64 builds are unsigned.
+No installation, USB or network connection is needed for the story.
+
+VestigeConsole.exe    Choose 1 for campaign or 2 for Classic.
+VESTIGE.exe           Select Story campaign on the top toolbar.
+                      The original dashboard remains the Classic case.
+
+In either campaign menu, type a number and press Enter.
+1 Rookie    2 Detective    3 Expert    4 Continue    5-7 Load manual slots
+A new game replaces autosave. Use S 1 before experimenting with choices.
+Use one frontend at a time. Both programs write to the same saves.
+
+FIRST FIVE MINUTES
+1     Inspect the PC-04 session.
+7     Interview Ali.
+7 1   Show Ali the session record. Listen for the change in his account.
+A     Ask Ayesha to check a lead. Read new exhibits while she works.
+P     See the technical puzzle. Use P followed by your answer.
+H     Request a hint. Repeating H on Rookie will give stronger guidance.
+
+FIELD GUIDE
+1-6   Read records. A plus marks a record already seen.
+7-8   Talk to a character. Type witness number, space, exhibit number
+      to present a record you have examined.
+B     Read the current opening again.
+N     Read notes. N followed by text adds a note.
+M     Review decisions from earlier chapters.
+F     List possible findings. Enter F followed by the theory number
+      and two different record numbers separated by spaces.
+D     Review choices after filing. D 1 or D 2 commits a choice.
+R     Review the full report. In the desktop window scroll to read.
+E     Export the report as plain text, including after the epilogue.
+S 1   Save to manual slot 1. Slots 2 and 3 work the same way.
+0     Return to menu. Use 4 to resume the current autosave.
+
+Reports and saves are stored under %LOCALAPPDATA%\Vestige\Ledger.
+On the desktop choose USB Vault, select a previously registered drive,
+then Seal a copy and pick the exported report. Keep the original safe.
+Only the sealed copy is protected. Never use evidence media as a key.
+
+All characters and cases are fictional. Four chapters are playable now.
+The case clock follows actions. No deadline runs while you are reading.

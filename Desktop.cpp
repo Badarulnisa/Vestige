@@ -6,6 +6,7 @@
 #include <cwctype>
 #include <functional>
 void showVault(HWND);
+void showCampaign(HWND);
 namespace
 {
 constexpr COLORREF bg = RGB(12, 15, 18), slate = RGB(18, 23, 27), edge = RGB(44, 53, 60),
@@ -432,6 +433,7 @@ class Workstation
              page == 9 || page == 10 ? L"INVESTIGATION   /   LOCAL WORKSPACE"
                                      : L"TRAINING   /   NEXORA TECHNOLOGIES",
              pine);
+        button(516,13,157,L"Story campaign",815,true);
         button(686, 13, 132, L"Save case", 801);
         button(828, 13, 132, L"Load case", 802);
         button(970, 13, 168, L"USB Vault    >", 800, true);
@@ -601,6 +603,7 @@ class Workstation
     void tools(int id)
     {
         sync();
+        if(id==815){showCampaign(win);return;}
         if (id == 800)
         {
             showVault(win);

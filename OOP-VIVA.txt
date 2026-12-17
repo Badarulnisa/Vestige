@@ -60,3 +60,8 @@ The display calls that exhibit EV-11 because numbering starts at one.
     an Investigation. Both call collect(), interview(), submit() and the
     same report generator. The console reads lines from std::cin. Win32
     responds to button events. Both can exchange .vcase progress files.
+
+11  What does campaign mode share between the two programs?
+    Session owns the campaign. Campaign owns four Progress records.
+    Both programs call the same turn function. See ARCHITECTURE.md for
+    a demonstration using Ali and the workstation session record.
