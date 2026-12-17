@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 292" width="1100" height="292" role="img" aria-label="VESTIGE case 001. Floor plan with five numbered inspection points.">
+<defs>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#33434b"/></pattern>
+<g id="point"><circle r="17" stroke="#e8ad59" stroke-dasharray="2 4" fill="none"/><circle r="12" fill="#33281b" stroke="#f4b660"/></g>
+</defs>
+<rect width="1100" height="292" fill="#0e1317"/>
+<rect width="6" height="292" fill="#e8ad59"/>
+<path d="M42 34l15 27 15-27M52 34l5 9 5-9" stroke="#efb35f" stroke-width="3" fill="none"/>
+<g font-family="Consolas,monospace" font-size="13" fill="#a1b1ba">
+<text x="90" y="52" fill="#efb35f" letter-spacing="2">CASE 001    /    DIGITAL FORENSICS</text>
+<text x="40" y="139" fill="#f0f1ef" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="72" letter-spacing="8">VESTIGE</text>
+<text x="43" y="181" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#d6dee1">The Midnight Breach</text>
+<path d="M44 209H466" stroke="#36414a"/>
+<text x="44" y="248" fill="#84c9ad">02:34 AM</text><text x="147" y="248">842 MB    /    PC-04    /    VX-8821</text>
+<rect x="520" y="12" width="566" height="267" fill="url(#dots)"/>
+<text x="547" y="38">04-A  /  FINANCE</text><text x="1010" y="38" fill="#efb35f">N  ↑</text>
+<g fill="none" stroke="#667e89" stroke-width="3"><path d="M1040 134V63H561V245H1040V194M672 63v85m0 52v45"/><path d="M1040 194l-44-36M672 148l-42 28" stroke-width="1"/></g>
+<g stroke="#65828f" fill="#222f36"><rect x="755" y="106" width="180" height="76"/><rect x="788" y="116" width="82" height="12" fill="#0e1519" stroke="#7bb1aa"/><rect x="805" y="144" width="65" height="21"/><rect x="806" y="197" width="52" height="31"/><rect x="580" y="80" width="60" height="71"/><path d="M580 103H640M580 126H640"/><rect x="922" y="65" width="26" height="10"/></g>
+<path d="M934 75l-86 106 127 15Z" fill="#91bfce" opacity=".09"/>
+<text x="577" y="226" font-size="11">STORAGE</text><text x="946" y="227" font-size="11">EAST DOOR</text>
+<g fill="#efb35f" text-anchor="middle" font-size="12">
+<use href="#point" x="782" y="119"/><text x="782" y="123">01</text>
+<use href="#point" x="909" y="151"/><text x="909" y="155">02</text>
+<use href="#point" x="951" y="74"/><text x="951" y="78">03</text>
+<use href="#point" x="1039" y="147"/><text x="1039" y="151">04</text>
+<use href="#point" x="636" y="115"/><text x="636" y="119">05</text>
+</g></g></svg>
