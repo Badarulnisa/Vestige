@@ -2,9 +2,9 @@
 
 # VESTIGE
 
-**02:34 AM. A confidential archive just left Nexora’s finance office.** The computer says Ali Khan did it. You have one shift to find out whether the computer is telling the whole story.
+**02:34 AM. A confidential archive just left Nexora’s finance office.** The audit log names Ali Khan’s account. Can you prove who was at the keyboard?
 
-[**Play the case ↓**](#choose-your-first-lead)　 ·　 [Download Windows x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
+[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Download Windows x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
 
 ## Choose your first lead
 
@@ -35,6 +35,63 @@ The login tells you which account was active. The camera tells you who was seate
 This short mystery runs through links and expandable files on GitHub. You keep track of your own clues. The [native C++17 game](#run-the-demo) tracks your investigation, saves progress, replays events and generates a case report.
 
 ---
+
+## Desktop preview
+
+VESTIGE draws its Windows interface with **C++17, Win32 and GDI**. The desktop app runs offline without a browser or HTML.
+
+### Main dashboard
+
+The case opens with two records in the locker. Pick one of the five numbered locations on the floor plan or follow an event in the activity log.
+
+[![VESTIGE overview with the finance office floor plan, five inspection points and PC-04 activity log](docs/desktop/dashboard.png)](docs/desktop/dashboard.png)
+
+### Animated walkthrough
+
+Follow a USB clue from the crime scene to the verdict screen. The **19-second loop** also shows an interview, the link analysis board and the timeline.
+
+[![Six-screen loop from the dashboard through the investigation to the verdict form](docs/desktop/walkthrough.gif)](docs/desktop/walkthrough.gif)
+
+### Inside the investigation
+
+| 01 · Inspect the USB record | 02 · Interview Ali Khan |
+|:---|:---|
+| [![The attached device record identifies VX-8821 on PC-04](docs/desktop/usb-record.png)](docs/desktop/usb-record.png) | [![Ali explains that he left his workstation signed in](docs/desktop/interview.png)](docs/desktop/interview.png) |
+| Read the serial number before checking the equipment register. | Compare Ali’s statement with the time his session resumed. |
+
+*Select a still to enlarge it. These previews were rendered from the [C++ layout code](Desktop.cpp) using substitute fonts. Spacing may vary on Windows.*
+
+### Plain text output
+
+The same investigation can produce a report without drawing a window. This is the opening case printed by [`ReportGenerator::build`](Investigation.hpp) in a small C++ console example.
+
+[![Plain report showing the 02:10 session, 02:34 transfer and open case status](docs/desktop/report.svg)](docs/desktop/report.svg)
+
+<details>
+<summary><strong>Reproduce the output with C++17</strong></summary>
+
+Save this standalone example as `Preview.cpp` beside `Investigation.hpp`. Compile it separately from the desktop and test programs.
+
+```cpp
+#include "Investigation.hpp"
+#include <iostream>
+
+int main() {
+    Investigation investigation;
+    std::wcout << ReportGenerator::build(investigation) << L'\n';
+}
+```
+
+From Visual Studio Developer PowerShell, run
+
+```powershell
+cl /std:c++17 /EHsc Preview.cpp
+.\Preview.exe
+```
+
+To see how collecting a new exhibit changes the report, add `investigation.collect(2);` before the output line. Index 2 adds **EV-03**, the USB attachment at 02:15, between the two opening records.
+
+</details>
 
 ## Run the demo
 
