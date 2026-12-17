@@ -54,3 +54,9 @@ Start in Investigation.hpp. The Windows drawing code is in Desktop.cpp.
 Practice tracing one action: marker 03 -> record 10 (zero-based)
 -> collect(10) -> locker.add(10) -> timeline() -> CameraEvidence::analyze().
 The display calls that exhibit EV-11 because numbering starts at one.
+
+10  How can two interfaces share the same game?
+    ConsoleGame in Console.cpp and Workstation in Desktop.cpp each own
+    an Investigation. Both call collect(), interview(), submit() and the
+    same report generator. The console reads lines from std::cin. Win32
+    responds to button events. Both can exchange .vcase progress files.

@@ -4,7 +4,7 @@
 
 **02:34 AM. A confidential archive just left Nexora’s finance office.** The audit log names Ali Khan’s account. Can you prove who was at the keyboard?
 
-[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Download Windows x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
+[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Console edition](#console-edition) · [Download GUI x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
 
 ## Choose your first lead
 
@@ -61,9 +61,50 @@ Follow a USB clue from the crime scene to the verdict screen. The **19-second lo
 
 *Select a still to enlarge it. These previews were rendered from the [C++ layout code](Desktop.cpp) using substitute fonts. Spacing may vary on Windows.*
 
+## Console edition
+
+Play the complete Midnight Breach investigation from the terminal. Both interfaces use [Investigation.hpp](Investigation.hpp) and share the same save format. The desktop edition also includes USB Vault, file inspection, the OSINT journal and case creator.
+
+**[Download the Windows console ZIP](demo/VestigeConsole-x64.zip)** or run these commands from an existing clone in PowerShell. No CMake installation is needed for the packaged game.
+
+```powershell
+git pull --ff-only
+Expand-Archive -LiteralPath .\demo\VestigeConsole-x64.zip -DestinationPath .\console-demo
+Set-Location .\console-demo
+.\VestigeConsole.exe
+```
+
+```text
+Nexora Technologies / 17 December 2026
+At 02:34 someone copied 842 MB from PC-04. Identify the operator.
+
+=========================================================
+  V E S T I G E    /    001    THE MIDNIGHT BREACH
+=========================================================
+  Evidence 2/12   Interviews 0/5   Open case
+
+  1  Crime scene           6  Case notes
+  2  Interviews            7  Submit verdict
+  3  Evidence locker       8  Report / export
+  4  Replay timeline       9  Save investigation
+  5  Link analysis        10  Load investigation
+  0  Exit
+Choice >
+```
+
+Choose **1** to start investigating. For a short presentation, choose **10** and enter `Rehearsal.vcase`. Select **9** to save progress under a new name. Choose **8** to print or export the report. Saves and reports are plaintext.
+
+The console ZIP contains an unsigned Windows x64 build. The playthrough was tested on Linux. Windows runtime verification is pending.
+
+SHA-256 of the console ZIP
+
+```text
+5fc4108ca130e4b097f0e268ff94b526a3375d647e1b70fcfde45da7267f7b62
+```
+
 ### Plain text output
 
-The same investigation can produce a report without drawing a window. This is the opening case printed by [`ReportGenerator::build`](Investigation.hpp) in a small C++ console example.
+Option 8 calls [`ReportGenerator::build`](Investigation.hpp). Here is the opening report.
 
 [![Plain report showing the 02:10 session, 02:34 transfer and open case status](docs/desktop/report.svg)](docs/desktop/report.svg)
 
@@ -94,6 +135,8 @@ To see how collecting a new exhibit changes the report, add `investigation.colle
 </details>
 
 ## Run the demo
+
+These steps launch the graphical desktop edition.
 
 1. Download the [demo ZIP](demo/VESTIGE-Windows-x64.zip). If GitHub shows the file page, choose **Download raw file**.
 2. Extract the ZIP and open **VESTIGE.exe** on Windows 10 or 11 x64.
@@ -243,17 +286,18 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\VESTIGE.exe
 ```
 
-[CMakeLists.txt](CMakeLists.txt) separates the GUI executable from the test program. Compiling every CPP file into one program would combine two entry points.
+[CMakeLists.txt](CMakeLists.txt) builds separate targets for the desktop, console and tests. Choose **VestigeConsole** in Visual Studio for terminal play or **VESTIGE** for the GUI. To compile only the terminal game from Developer PowerShell, run `cl /std:c++17 /EHsc Console.cpp /Fe:VestigeConsole.exe` from the source directory.
 
 </details>
 
 <details>
-<summary><strong>Portable case tests on Linux or macOS</strong></summary>
+<summary><strong>Console game and tests on Linux or macOS</strong></summary>
 
 ```sh
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+./build/VestigeConsole
 ```
 
 [Tests.cpp](Tests.cpp) checks journal matching, node pairs, evidence rules, contradictions, verdicts, rank progression, chronology, reports and save validation. The Windows interface, hashing and USB notifications require separate testing.

@@ -74,7 +74,8 @@ cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 
-Run build/Release/VESTIGE.exe. Tests.cpp has a separate main function.
+Run build/Release/VESTIGE.exe for the GUI or build/Release/VestigeConsole.exe
+for terminal play. Tests.cpp has a separate main function.
 Do not compile it into the desktop executable. Non-Windows systems
-build the portable case tests only. Supplied GUI binary cross-compiled
+build the console and case tests. Supplied GUI binary cross-compiled
 using Zig 0.13.0. Windows GUI and hardware acceptance tests pending.

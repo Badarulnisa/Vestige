@@ -1,0 +1,20 @@
+VESTIGE   /   CONSOLE EDITION     |     Windows x64
+Extract the ZIP first. Open PowerShell in the extracted folder.
+Run .\VestigeConsole.exe or double-click it in File Explorer.
+
+1. Choose 1 to visit the crime scene. Choose 3 for the cameras.
+2. Enter 7 for EV-07. Type y to collect it. Enter 0 twice to go back.
+3. Choose 2 for interviews, then select an employee. Return with 0.
+4. Use the locker and timeline to compare statements with events.
+5. Choose 7 to accuse someone. Enter exhibit numbers individually.
+   13 submits your citations for review. You can correct a wrong guess.
+6. Save with 9. Use a new filename. Load with 10 and the full filename.
+   For a shortcut, load Rehearsal.vcase with all exhibits collected.
+7. Export a plain text report with 8. Exit with 0.
+
+Relative paths use the terminal's working directory. Saves and reports
+are unencrypted. Use fictional data. The GUI uses the same case format.
+USB Vault, file inspection and research tools remain in the desktop app.
+
+C++ source: Console.cpp and Investigation.hpp in Badarulnisa/Vestige.
+This is an unsigned, cross-compiled student build.

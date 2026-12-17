@@ -1,0 +1,12 @@
+# Collect camera and register records, interview, challenge a wrong accusation, then solve.
+set(input "${CMAKE_CURRENT_BINARY_DIR}/playthrough.in")
+file(WRITE "${input}" "bad\n1\n3\n7\ny\n11\ny\n0\n2\n8\ny\n0\n0\n2\n2\n0\n7\n1\n11\n8\n5\n13\ny\n7\n2\n13\ny\n0\ny\n")
+execute_process(COMMAND "${APP}" INPUT_FILE "${input}" OUTPUT_VARIABLE output RESULT_VARIABLE result TIMEOUT 10)
+if(NOT result EQUAL 0)
+  message(FATAL_ERROR "Console failed: ${result}")
+endif()
+foreach(expected "Enter a number" "conflicts" "Review required" "Case solved")
+  if(NOT output MATCHES "${expected}")
+    message(FATAL_ERROR "Missing output: ${expected}")
+  endif()
+endforeach()
