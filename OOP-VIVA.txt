@@ -1,0 +1,56 @@
+VESTIGE   /   OOP WALKTHROUGH
+
+Start in Investigation.hpp. The Windows drawing code is in Desktop.cpp.
+
+1   What is an object here?
+    The Workstation owns an Investigation named c. It contains an
+    EvidenceLocker, five Suspect objects and a collection of evidence.
+    This is composition. The locker belongs to this case.
+
+2   How is information hidden?
+    Investigation keeps the collected flags, chosen suspect and verdict
+    private. cite() refuses an uncollected exhibit. The UI receives a
+    const locker reference, so it must call collect() to add evidence.
+
+3   Why use an abstract class?
+    Evidence has a timestamp, title and source. analyze() is pure virtual.
+    A generic Evidence object cannot be constructed. LogEvidence,
+    CameraEvidence and DocumentEvidence supply different analyses.
+
+4   Where does runtime polymorphism happen?
+    In ReportGenerator::build, item(i) returns const Evidence&.
+    e.analyze() calls the derived implementation for that object.
+    EV-11 gives a camera frame. EV-10 gives a recovered document.
+    The loop needs no switch on evidence type.
+
+5   What happens in memory?
+    The vector stores unique_ptr<Evidence> owners. make_unique allocates
+    each derived object separately. A vector reallocation moves owners,
+    not the evidence objects. The locker tracks IDs with bits rather
+    than copying evidence. When the case dies, unique_ptr releases each
+    object through Evidence's virtual destructor. No manual delete.
+
+6   Why overload an operator?
+    Evidence::operator< compares fixed-width day and time strings within
+    this single month. timeline() uses it to sort collected IDs. Real
+    multi-month cases would need full dates and timezone normalization.
+
+7   What is static?
+    Investigation::solved is shared by case objects in one process.
+    Re-submitting the same closed object does not increment it twice.
+    It is not a permanent account score.
+
+8   Where are files and exceptions?
+    save() serializes training state. load() checks masks, verdict and
+    record bounds before applying them. Desktop.cpp reads UTF-8 bytes
+    and catches exceptions. ReportGenerator makes human-readable text.
+    Tests.cpp exercises the model without needing a window.
+
+9   Where is the USB code?
+    UsbKey handles registration and presence. CaseVault handles protected
+    bytes. Secret and Handle release resources when their scope ends.
+    VaultWindow.cpp connects Windows messages to those objects.
+
+Practice tracing one action: marker 03 -> record 10 (zero-based)
+-> collect(10) -> locker.add(10) -> timeline() -> CameraEvidence::analyze().
+The display calls that exhibit EV-11 because numbering starts at one.

@@ -1,0 +1,80 @@
+VESTIGE   /   DIGITAL FORENSICS WORKSTATION
+C++17 OOP lab     |     Windows 10 or 11, x64     |     Offline
+
+Extract the entire ZIP. Open VESTIGE.exe. No HTML, browser, Python or
+separate GUI toolkit is required. This is an unsigned student build.
+Use fictional data and rehearse on your Windows machine before class.
+
+THREE-MINUTE PRESENTATION   /   includes the solution
+
+1. Start at Overview. The account belongs to Ali, but an account name
+   alone cannot identify the operator. Click marker 03 and collect the
+   east corridor record. Then collect the office workstation record.
+2. Open Interviews. Select Sara Malik and click Begin interview. Her
+   account conflicts with the corridor record. Revisit Overview to see
+   the contradiction count.
+3. In Crime scene select marker 02 and collect the USB attachment
+   and equipment register. The transfer audit is already in the locker.
+4. Open Link analysis. Amber lines reflect collected records. Select two
+   nodes to draw a green hypothesis. Repeat the pair to remove it.
+   Use Timeline and Play sequence to reconstruct the incident.
+5. Add Case notes. Use Save case to create a NEW .vcase file. Use Load
+   case to resume later. Rehearsal.vcase is a shortcut with all clues
+   collected, interviews completed and the verdict still open.
+6. Under Submit verdict select Sara Malik. Cite EV-11 (operator),
+   EV-08 (drive assignment) and EV-05 (transfer). Submit. The rule
+   checks those exhibits and the chosen person. It does not grade prose.
+   All 12 records and five interviews earn the Lead investigator rank.
+7. Open Case report. Export plain text to a fresh name. If you have
+   tested USB Vault beforehand, seal that report and show the lock.
+
+REAL FILE TOOLS
+
+File inspector reads one local file at a time up to 50 MiB. Compare a
+second copy using SHA-256. Test with Midnight-Breach.txt. Inspect it
+again to see duplicate detection. Header recognition is a small set of
+signature checks, not a malware scan. Export the session report before
+exit. The activity list is temporary and editable outside the app.
+OSINT journal accepts one profile per line, e.g.
+Ali | Nexora | staff page | analyst
+Sara | Nexora | directory | manager
+Find shared groups compares exact organization names after trimming.
+Case creator exports a text draft. It cannot run custom scenarios.
+The playable story is fixed. Camera evidence is written observation,
+not real video. Case saves contain training progress, links and notes
+only. Export tools separately. Existing files are never overwritten.
+
+USB VAULT   /   OPTIONAL
+
+Use a spare USB drive with a letter, never an evidence drive. Refresh
+and select its letter. Register key writes a new VESTIGE-KEY.v1 file
+once. Seal a copy of a nonempty file up to 16 MiB to a NEW .vst on
+your PC. Open vault to preview UTF-8 text up to 256 KiB. Eject the
+drive safely and check the viewer locks. Reconnect and reopen manually.
+Test Win+L and sleep too. Restore copy exports unprotected bytes.
+USB storage must report a USB bus. A ZIP can represent a folder.
+
+The viewer uses Windows user-scoped DPAPI plus random key bytes and
+the volume serial. Keep the Windows profile, computer, USB and backups.
+Reformatting or losing the drive can prevent recovery. Key files and
+volume identifiers can be cloned. The viewer checks for removal while
+responsive and listens for Windows session and power notifications.
+Only the vault viewer locks. It cannot protect the original report,
+the open investigation, restored copies or operating-system caches.
+The adaptation does not read Linux .locked files. Original MIT notice
+in LICENSE. Inspiration: github.com/Muhammad-Mubeen045/USB-HARDWARE-LOCK
+
+BUILD AND TEST
+
+Use Visual Studio 2022 with Desktop development with C++ and CMake.
+Open the extracted VESTIGE folder in Visual Studio or run from a
+Developer PowerShell in that folder:
+
+cmake -S . -B build -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+
+Run build/Release/VESTIGE.exe. Tests.cpp has a separate main function.
+Do not compile it into the desktop executable. Non-Windows systems
+build the portable case tests only. Supplied GUI binary cross-compiled
+using Zig 0.13.0. Windows GUI and hardware acceptance tests pending.

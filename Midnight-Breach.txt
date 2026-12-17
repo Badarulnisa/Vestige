@@ -1,0 +1,19 @@
+V E S T I G E     /     TRAINING RECORD
+CASE 001          /     THE MIDNIGHT BREACH
+
+17 DEC 2026   |   NEXORA TECHNOLOGIES
+Investigator copy   /   Fictional data
+
+02:10    PC-04       Local sign-in under ALI.K
+02:15    PC-04       USB device VX-8821 attached
+02:21    FILE AUDIT  Acquisition archive opened
+02:34    FILE AUDIT  842 MB transferred to VX-8821
+02:40    SYSTEM      Normal shutdown
+
+Open question
+Who was physically present at the workstation?
+Compare the badge record, camera and USB register.
+
+USB VAULT TEST
+Safely eject the key drive while this report is open.
+The viewer should return to LOCKED.
