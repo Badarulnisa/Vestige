@@ -11,13 +11,26 @@ int main()
 {
     std::set<std::string> endings;
     for (int mode = 0; mode < 3; mode++)
-        for (int path = 0; path < 16; path++)
+        for (int path : {0, ~0, ~(1 << 18), ~((1 << 6) | (1 << 13)), ~((1 << 1) | (1 << 15)), ~(1 << 11),
+                         0xaaaaa, 0x55555})
         {
             Campaign game(mode);
-            for (int ch = 0; ch < 4; ch++)
+            for (int ch = 0; ch < 20; ch++)
             {
                 auto c = game.current();
                 check(game.chapter() == ch);
+                check(!game.controls().empty());
+                if (ch == 4)
+                {
+                    auto old = game.save();
+                    old[6] = '1';
+                    size_t cut = 0;
+                    for (int line = 0; line < 5; line++)
+                        cut = old.find('\n', cut) + 1;
+                    auto legacy = Campaign::load(old.substr(0, cut) + "prior note\n");
+                    check(legacy.chapter() == 4 &&
+                          legacy.report().find("prior note") != std::string::npos);
+                }
                 check(game.turn("D 1").find("first") != std::string::npos);
                 check(game.turn("H").find("Ayesha") != std::string::npos);
                 if (mode == 2)
@@ -48,9 +61,9 @@ int main()
             }
             check(game.done());
             endings.insert(game.ending());
-            check(game.report().find("Ch 4 / a test") != std::string::npos);
+            check(game.report().find("Ch 20 / a test") != std::string::npos);
         }
-    check(endings.size() == 4);
+    check(endings.size() == 6);
     for (auto s : {"bad", "LEDGER1 7 0 1 0", "LEDGER1 1 0 2 1\n0 0 0 0 0 0 0 0"})
     {
         bool invalid = false;
@@ -64,5 +77,5 @@ int main()
         }
         check(invalid);
     }
-    std::cout << "48 complete paths, four epilogues, invalid saves rejected\n";
+    std::cout << "24 complete runs, six epilogues, Act I migration, invalid saves rejected\n";
 }

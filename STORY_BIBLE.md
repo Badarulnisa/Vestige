@@ -1,8 +1,8 @@
 # The Black Ledger · Continuity guide
 
-**Writer spoilers below. Play Act I first.**
+**Writer spoilers below. Play the campaign first.**
 
-<details><summary>Core mystery and planned resolution</summary>
+<details><summary>Core mystery and resolution</summary>
 
 Faris Siddiqui uses inactive employees to conceal payments to companies he controls. The Archivist is an identity shared by two whistleblowers, Danish and Zoya. Danish discovered the scheme and went into hiding after his employer falsely recorded him dead. Zoya preserves payroll snapshots. Faris appropriates their contact name to coerce Sara into making a conspicuous copy while a courier removes the independent audit recorder. The challenge is to separate three questions. Who touched a device? Who authored an instruction? Who benefited?
 
@@ -15,7 +15,7 @@ Ayesha once signed off on an incomplete witness statement to protect Danish. Zai
 3. **The message** — A threatening message bears Danish's contact name. A pasted reply predates transfer completion. A contact label cannot establish authorship.
 4. **The impossible login** — NX-0047 authenticated after the recorded death. The person behind the session remains unknown. A call sets up Act II.
 
-## Planned acts
+## Acts II to V
 
 | Act | Chapters | Payoff |
 |---|---|---|
@@ -28,5 +28,5 @@ Ayesha once signed off on an incomplete witness statement to protect Danish. Zai
 
 Ali is careless. Sara is coerced. Hamza maintains the clocks and cannot infer identity from a login. Bilal knows who gave him the envelope but has never seen its author. Naila is a dispatch supervisor. Preserve the distinction between the company death flag and a verified death. No frame can identify a remote operator. At 02:32 the draft is already saved, at 02:34 the transfer finishes, at 02:37 NX-0047 authenticates. All story times are Lahore local unless marked.
 
-Later outcomes should distinguish complete proof, a scapegoat, compromised custody, broken trust, an open case and a hidden whistleblower ending. Act I outcomes are provisional.
+Outcomes distinguish complete proof, a scapegoat, compromised custody, broken trust, an open case and a hidden whistleblower ending. See FULL_SCRIPT.md for exact conditions.
 </details>

@@ -1,13 +1,11 @@
-# Delivery plan
+# Release checklist
 
-| Milestone | Scope | Acceptance check |
-|---|---|---|
-| Baseline | Original case, desktop workbench, console | Archive branch and Classic regression test |
-| Act I | Shared story, four chapters, dialogue, puzzles, decisions, guidance, reports, persistence | Play all decision combinations and resume a save |
-| Windows rehearsal | Console and desktop presentation on a physical PC | Check keyboard input, resize, save exchange, USB removal and restore with fictional data |
-| Act II | Dispatch records, phone and second device | Two paths to identify the messenger |
-| Act III | Payroll puzzle and company network | Evidence from Act I can challenge an interview |
-| Act IV | Altered files and witness trust | Compare hashes and pursue an alternative when trust is lost |
-| Act V | Resolution and replay | Verify each ending against the evidence and prior decisions |
+| Area | Status |
+|---|---|
+| Campaign | Acts I through V, 20 playable chapters and six possible resolutions |
+| C++ model | Eight decision routes in three difficulties. Migration, invalid saves and report round trips covered |
+| Console | Classic regression and a chapter 1–20 campaign run with export on Linux |
+| Windows | x64 console and desktop cross-builds. Physical Windows rehearsal still required |
+| Rehearsal | Check keyboard, scrolling, resize, cross-edition Continue, report export and USB removal using fictional data |
 
-Future polish includes additional locations, audio, specialization bonuses and a richer visual deduction board. See GAME_DESIGN.md for the interaction backlog.
+Optional future work includes audio, a graphical campaign evidence board and specialist profiles. See GAME_DESIGN.md for scope.

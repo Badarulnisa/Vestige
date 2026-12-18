@@ -1,4 +1,4 @@
-VESTIGE   /   THE BLACK LEDGER   /   ACT I
+VESTIGE   /   THE BLACK LEDGER   /   ACTS I-V
 
 Extract the archive before playing. The Windows x64 builds are unsigned.
 No installation, USB or network connection is needed for the story.
@@ -40,5 +40,5 @@ On the desktop choose USB Vault, select a previously registered drive,
 then Seal a copy and pick the exported report. Keep the original safe.
 Only the sealed copy is protected. Never use evidence media as a key.
 
-All characters and cases are fictional. Four chapters are playable now.
+All characters and cases are fictional. Five acts, twenty chapters, six endings.
 The case clock follows actions. No deadline runs while you are reading.

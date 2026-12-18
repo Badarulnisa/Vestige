@@ -45,7 +45,8 @@ class Session
     string screen() const
     {
         if (!active)
-            return "V E S T I G E    /    THE BLACK LEDGER\nACT I  -  THE MIDNIGHT BREACH\n\n1   New / "
+            return "V E S T I G E    /    THE BLACK LEDGER\nACTS I-V  /  20 CHAPTERS  /  ONE "
+                   "INVESTIGATION\n\n1   New / "
                    "Rookie      Unlimited hints\n2   New / Detective   Two hints per chapter\n3   New / "
                    "Expert      One hint per chapter\n4   Continue autosave\n5   Load slot 1\n6   Load "
                    "slot 2\n7   Load slot 3\n0   Back\n\nNew games replace the campaign autosave. S 1, "

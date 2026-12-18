@@ -2,15 +2,19 @@
 
 # VESTIGE
 
-## The Black Ledger · Play Act I
+## The Black Ledger · Five acts, one case
 
-At 03:17 Zain finds a dismissal notice printed **before** the first incident report. Direct the inquiry through four connected chapters. Interview witnesses, challenge statements with records, solve forensic puzzles and decide which leads to protect. Ayesha can follow a lead while you work.
+At 03:17 Zain finds a dismissal notice printed **before** the first incident report. Direct the inquiry through 20 connected chapters. Interview witnesses, challenge statements with records, solve forensic puzzles and decide which leads to protect. Ayesha can follow a lead while you work.
 
 **[Windows console](demo/VestigeConsole-x64.zip)** · **[Windows desktop](demo/VESTIGE-Windows-x64.zip)** · [Controls](PLAY.txt) · [Game design](GAME_DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_ROADMAP.md) · [Decisions](DECISIONS.md) · [Writer spoilers](STORY_BIBLE.md)
 
 Extract either ZIP. In the console choose **1**, or click **Story campaign** in the desktop toolbar. Both versions take typed commands. Choose **1** for Rookie. Read record **1**, question witness **7**, then enter `7 1`. Use `?` for help. Campaign saves and reports live in `%LOCALAPPDATA%\Vestige\Ledger`. Close one edition before continuing in the other.
 
-Act I is playable. Acts II to V are planned. The original Classic exercise below shares some clues with the campaign. Play the campaign first to avoid spoilers.
+**120 exhibits · 40 interview slots · 20 puzzles · 6 endings.** Continue a completed Act I save to begin chapter 5. Save a manual slot before trying another decision.
+
+[Complete script and solutions — spoilers](FULL_SCRIPT.md) · [Implementation prompt](BUILD_PROMPT.md)
+
+The original Classic exercise below shares some clues with the campaign. Play the campaign first to avoid spoilers.
 
 ## Classic · The Midnight Breach
 
@@ -111,7 +115,7 @@ The console ZIP contains an unsigned Windows x64 build. The playthrough was test
 SHA-256 of the console ZIP
 
 ```text
-2b51d1f58d50ac0e4e9f5f209c1c3e2d31d7014b810f22aec47ddc4fe16ef724
+2c33b7dcfbf66d7e444f2801866bec4b00cf88fc4cd36422394e8c1b47dd29d8
 ```
 
 ### Plain text output
@@ -168,7 +172,7 @@ Get-FileHash .\VESTIGE-Windows-x64.zip -Algorithm SHA256
 Expected SHA-256 for the packaged demo
 
 ```text
-b70498edf13fe674a84d8c900973bb5ebe1a42272f430d5fd1a7c7f917b0e548
+e11b9e288372c16b75f0edb04ef0338f2fb6b8f21175a5079e5a8f246a086cb4
 ```
 
 A matching hash checks that the downloaded bytes match this version. It does not authenticate the publisher.

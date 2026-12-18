@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <stdexcept>
 #include <string>
 namespace ledger
 {
@@ -25,8 +26,11 @@ struct Chapter
     int finding, a, b;
     string conclusion, decision, left, right, partner;
 };
+#include "LaterActs.hpp"
 inline Chapter scene(int chapter, int choices)
 {
+    if (chapter >= 4)
+        return later(chapter, choices);
     if (chapter == 0)
         return {
             "03:17 AM",

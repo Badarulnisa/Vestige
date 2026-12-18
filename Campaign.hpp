@@ -23,7 +23,7 @@ struct Progress
 };
 class Campaign
 {
-    std::array<Progress, 4> history{};
+    std::array<Progress, 20> history{};
     int part = 0, choices = 0, mode = 1, minutes = 0;
     string notes;
     static bool valid(const Progress &p, const Chapter &c)
@@ -60,7 +60,7 @@ class Campaign
     }
     bool done() const
     {
-        return part == 4;
+        return part == 20;
     }
     int chapter() const
     {
@@ -68,9 +68,12 @@ class Campaign
     }
     Chapter current() const
     {
-        return scene(std::min(part, 3), choices);
+        auto c = scene(std::min(part, 19), choices);
+        if (part == 4)
+            c.opening = handoff() + "\n\n" + c.opening;
+        return c;
     }
-    string ending() const
+    string handoff() const
     {
         if (!(choices & 8))
             return "Open channel / A copy of the lead has already been forwarded to an unknown "
@@ -82,6 +85,24 @@ class Campaign
                    "House holds the original.";
         return "Protected witness / Sara agrees to meet Zain at first light.";
     }
+    string ending() const
+    {
+        if (!done())
+            return "Investigation in progress";
+        auto first = [this](int chapter) { return (choices & (1 << (chapter - 1))) != 0; };
+        if (!first(20))
+            return resolution(0);
+        if (!first(19))
+            return resolution(1);
+        if (!first(7) && !first(14))
+            return resolution(2);
+        if (!first(2) && !first(16))
+            return resolution(3);
+        if (first(2) && first(7) && first(12) && first(16) && history[0].has(6) && history[3].has(6) &&
+            history[11].has(6) && history[19].has(6))
+            return resolution(4);
+        return resolution(5);
+    }
     string status() const
     {
         std::ostringstream o;
@@ -90,12 +111,15 @@ class Campaign
         for (auto &p : history)
             if (p.filed)
                 xp += 100 + (p.seen == 63 ? 20 : 0) + (p.hints == 0 ? 10 : 0) + (p.errors == 0 ? 10 : 0);
-        o << "THE BLACK LEDGER  /  ACT I    "
-          << (done() ? "EPILOGUE" : "CH " + to_string(part + 1) + "/4") << "    " << std::setfill('0')
+        static const char *acts[] = {"I  The Midnight Breach", "II  The Puppeteer",
+                                     "III  The Missing Names", "IV  The Investigator",
+                                     "V  The Black Ledger"};
+        o << "ACT " << acts[std::min(part, 19) / 4] << "   "
+          << (done() ? "EPILOGUE" : "CH " + to_string(part + 1) + "/20") << "    " << std::setfill('0')
           << std::setw(2) << (clock / 60) % 24 << ":" << std::setw(2) << clock % 60 << "    " << xp
           << " XP   "
-          << (xp >= 400   ? "Lead detective"
-              : xp >= 200 ? "Investigator"
+          << (xp >= 2000  ? "Lead detective"
+              : xp >= 700 ? "Investigator"
                           : "Trainee");
         if (done())
             return o.str() + "\n" + ending();
@@ -131,8 +155,8 @@ class Campaign
     string report() const
     {
         std::ostringstream out;
-        out << "VESTIGE / ACT I / FICTIONAL TRAINING REPORT\n" << status() << "\n";
-        for (int j = 0; j <= std::min(part, 3); j++)
+        out << "VESTIGE / THE BLACK LEDGER / FICTIONAL TRAINING REPORT\n" << status() << "\n";
+        for (int j = 0; j <= std::min(part, 19); j++)
         {
             auto c = scene(j, choices);
             auto &p = history[j];
@@ -177,8 +201,7 @@ class Campaign
                    "text appends a note. A assigns research. B repeats the scene.\nActions cost story "
                    "minutes. No real-time deadline. Choices carry forward.";
         if (done())
-            return ending() + "\nZain's phone rings. 'You found my account. Now find out who declared "
-                              "me dead.'\nEND OF ACT I / The Puppeteer follows in Act II.";
+            return "END OF THE BLACK LEDGER / Use R to review or E to export the investigation.";
         auto c = current();
         auto &p = history[part];
         if (cmd == "B")
@@ -236,6 +259,14 @@ class Campaign
             bool fresh = !(p.pressed & flag);
             p.pressed |= flag;
             string memory;
+            if (part == 8 && i == 1 && history[3].has(5))
+                memory = "\nZain opens the old clerk record. Kamran asks him to close it before anyone "
+                         "sees the amendment.";
+            if (part == 15 && i == 0 && history[11].has(6))
+                memory = "\nAyesha recognizes the chalkboard. 'Two hands. Ask them separately when the "
+                         "time comes.'";
+            if (part == 19 && i == 0 && history[11].has(6))
+                memory = "\nSara taps the photograph. 'Did you read the back of our roll too?'";
             if (part == 3 && i == 1 && history[0].has(6))
                 memory = "\nZain shows Ayesha the old desk photograph. '47 / DO NOT RETIRE. Someone "
                          "knew the number was still in use.'";
@@ -325,7 +356,7 @@ class Campaign
     string save() const
     {
         std::ostringstream o;
-        o << "LEDGER1 " << part << " " << choices << " " << mode << " " << minutes << "\n";
+        o << "LEDGER2 " << part << " " << choices << " " << mode << " " << minutes << "\n";
         for (auto &p : history)
             o << p.seen << " " << p.talk << " " << p.pressed << " " << p.hints << " " << p.errors << " "
               << p.solved << " " << p.filed << " " << p.job << "\n";
@@ -337,17 +368,20 @@ class Campaign
         std::istringstream in(s);
         string magic;
         auto fail = []() { throw std::runtime_error("Invalid campaign save."); };
-        if (!(in >> magic >> g.part >> g.choices >> g.mode >> g.minutes) || magic != "LEDGER1" ||
-            g.part < 0 || g.part > 4 || g.mode < 0 || g.mode > 2 || g.choices < 0 ||
+        if (!(in >> magic >> g.part >> g.choices >> g.mode >> g.minutes) ||
+            (magic != "LEDGER1" && magic != "LEDGER2") || g.part < 0 ||
+            g.part > (magic == "LEDGER1" ? 4 : 20) || g.mode < 0 || g.mode > 2 || g.choices < 0 ||
             g.choices >= (1 << g.part) || g.minutes < 0 || g.minutes > 1000000)
             fail();
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < (magic == "LEDGER1" ? 4 : 20); i++)
         {
             auto &p = g.history[i];
             if (!(in >> p.seen >> p.talk >> p.pressed >> p.hints >> p.errors >> p.solved >> p.filed >>
                   p.job) ||
-                !valid(p, scene(i, g.choices)) || (i < g.part && !p.filed) ||
-                (g.mode && p.hints > unsigned(3 - g.mode)))
+                (i > g.part && (p.seen || p.talk || p.pressed || p.solved || p.filed || p.job ||
+                                p.hints || p.errors)) ||
+                (i == 1 && p.filed && !(p.pressed & 1)) || !valid(p, scene(i, g.choices)) ||
+                (i < g.part && !p.filed) || (g.mode && p.hints > unsigned(3 - g.mode)))
                 fail();
         }
         if (in.get() != '\n')
