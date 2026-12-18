@@ -62,6 +62,16 @@ The display calls that exhibit EV-11 because numbering starts at one.
     responds to button events. Both can exchange .vcase progress files.
 
 11  What does campaign mode share between the two programs?
-    Session owns the campaign. Campaign owns four Progress records.
+    Session owns the campaign. Campaign owns twenty Progress records.
     Both programs call the same turn function. See ARCHITECTURE.md for
     a demonstration using Ali and the workstation session record.
+
+12  Why can an Act I save still load?
+    Campaign::load reads the version before parsing progress. LEDGER1
+    contains four entries. The other sixteen start empty. LEDGER2
+    stores all twenty. The part index selects the next scene.
+
+13  How do decisions change the outcome?
+    Each D 1 sets a bit in choices. D 2 leaves it clear. ending()
+    checks decisions and inspected records in priority order. XP is
+    calculated separately, so a high rank cannot fix broken custody.
