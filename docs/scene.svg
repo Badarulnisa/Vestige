@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 292" width="1100" height="292" role="img" aria-label="VESTIGE case 001. Floor plan with five numbered inspection points.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 292" width="1100" height="292" role="img" aria-label="FINDCRIME case 001. Floor plan with five numbered inspection points.">
 <defs>
 <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#33434b"/></pattern>
 <g id="point"><circle r="17" stroke="#e8ad59" stroke-dasharray="2 4" fill="none"/><circle r="12" fill="#33281b" stroke="#f4b660"/></g>
@@ -8,7 +8,7 @@
 <path d="M42 34l15 27 15-27M52 34l5 9 5-9" stroke="#efb35f" stroke-width="3" fill="none"/>
 <g font-family="Consolas,monospace" font-size="13" fill="#a1b1ba">
 <text x="90" y="52" fill="#efb35f" letter-spacing="2">CASE 001    /    DIGITAL FORENSICS</text>
-<text x="40" y="139" fill="#f0f1ef" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="72" letter-spacing="8">VESTIGE</text>
+<text x="40" y="139" fill="#f0f1ef" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="72" letter-spacing="8">FINDCRIME</text>
 <text x="43" y="181" font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#d6dee1">The Midnight Breach</text>
 <path d="M44 209H466" stroke="#36414a"/>
 <text x="44" y="248" fill="#84c9ad">02:34 AM</text><text x="147" y="248">842 MB    /    PC-04    /    VX-8821</text>

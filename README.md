@@ -1,12 +1,44 @@
-![VESTIGE — The Midnight Breach. A transfer of 842 MB from PC-04 to VX-8821.](docs/case/title.svg)
+![FINDCRIME — The Midnight Breach. A transfer of 842 MB from PC-04 to VX-8821.](docs/case/title.svg)
 
-# VESTIGE
+# FINDCRIME
+
+## Install from your terminal
+
+### Windows graphical edition (PowerShell, Windows 10/11 x64)
+
+```powershell
+curl.exe -fLO https://github.com/Badarulnisa/findcrime/raw/main/demo/findcrime-windows-x64.zip
+Expand-Archive .\findcrime-windows-x64.zip -DestinationPath .\findcrime-gui
+.\findcrime-gui\findcrime.exe
+```
+
+### Windows console edition (PowerShell)
+
+```powershell
+curl.exe -fLO https://github.com/Badarulnisa/findcrime/raw/main/demo/findcrime-console-x64.zip
+Expand-Archive .\findcrime-console-x64.zip -DestinationPath .\findcrime-cli
+.\findcrime-cli\findcrime-console.exe
+```
+
+### Linux or macOS (console only)
+
+Needs Git, CMake 3.16+ and a C++17 compiler.
+
+```sh
+git clone https://github.com/Badarulnisa/findcrime.git
+cd findcrime
+cmake -S . -B build
+cmake --build build
+./build/findcrime-console
+```
+
+The graphical edition uses Win32, so it is Windows only. The executables are unsigned.
 
 ## The Black Ledger · Five acts, one case
 
 At 03:17 Zain finds a dismissal notice printed **before** the first incident report. Direct the inquiry through 20 connected chapters. Interview witnesses, challenge statements with records, solve forensic puzzles and decide which leads to protect. Ayesha can follow a lead while you work.
 
-**[Windows console](demo/VestigeConsole-x64.zip)** · **[Windows desktop](demo/VESTIGE-Windows-x64.zip)** · [Controls](PLAY.txt) · [Game design](GAME_DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_ROADMAP.md) · [Decisions](DECISIONS.md) · [Writer spoilers](STORY_BIBLE.md)
+**[Windows console](demo/findcrime-console-x64.zip)** · **[Windows desktop](demo/findcrime-windows-x64.zip)** · [Controls](PLAY.txt) · [Game design](GAME_DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_ROADMAP.md) · [Decisions](DECISIONS.md) · [Writer spoilers](STORY_BIBLE.md)
 
 Extract either ZIP. In the console choose **1**, or click **Story campaign** in the desktop toolbar. Both versions take typed commands. Choose **1** for Rookie. Read record **1**, question witness **7**, then enter `7 1`. Use `?` for help. Campaign saves and reports live in `%LOCALAPPDATA%\Vestige\Ledger`. Close one edition before continuing in the other.
 
@@ -20,7 +52,7 @@ The original Classic exercise below shares some clues with the campaign. Play th
 
 **02:34 AM. A confidential archive just left Nexora’s finance office.** The audit log names Ali Khan’s account. Can you prove who was at the keyboard?
 
-[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Console edition](#console-edition) · [Download GUI x64](https://github.com/Badarulnisa/Vestige/raw/refs/heads/main/demo/VESTIGE-Windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
+[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Console edition](#console-edition) · [Download GUI x64](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
 
 ## Choose your first lead
 
@@ -54,13 +86,13 @@ This short mystery runs through links and expandable files on GitHub. You keep t
 
 ## Desktop preview
 
-VESTIGE draws its Windows interface with **C++17, Win32 and GDI**. The desktop app runs offline without a browser or HTML.
+FINDCRIME draws its Windows interface with **C++17, Win32 and GDI**. The desktop app runs offline without a browser or HTML.
 
 ### Main dashboard
 
 The case opens with two records in the locker. Pick one of the five numbered locations on the floor plan or follow an event in the activity log.
 
-[![VESTIGE overview with the finance office floor plan, five inspection points and PC-04 activity log](docs/desktop/dashboard.png)](docs/desktop/dashboard.png)
+[![FINDCRIME overview with the finance office floor plan, five inspection points and PC-04 activity log](docs/desktop/dashboard.png)](docs/desktop/dashboard.png)
 
 ### Animated walkthrough
 
@@ -81,21 +113,14 @@ Follow a USB clue from the crime scene to the verdict screen. The **19-second lo
 
 Play the complete Midnight Breach investigation from the terminal. Classic uses [Investigation.hpp](Investigation.hpp) and .vcase saves. Story mode uses [Campaign.hpp](Campaign.hpp) and separate .ledger saves. The desktop edition also includes USB Vault, file inspection, the OSINT journal and case creator.
 
-**[Download the Windows console ZIP](demo/VestigeConsole-x64.zip)** or run these commands from an existing clone in PowerShell. No CMake installation is needed for the packaged game.
-
-```powershell
-git pull --ff-only
-Expand-Archive -LiteralPath .\demo\VestigeConsole-x64.zip -DestinationPath .\ledger-console
-Set-Location .\ledger-console
-.\VestigeConsole.exe
-```
+See [Install from your terminal](#install-from-your-terminal).
 
 ```text
 Nexora Technologies / 17 December 2026
 At 02:34 someone copied 842 MB from PC-04. Identify the operator.
 
 =========================================================
-  V E S T I G E    /    001    THE MIDNIGHT BREACH
+  F I N D C R I M E    /    001    THE MIDNIGHT BREACH
 =========================================================
   Evidence 2/12   Interviews 0/5   Open case
 
@@ -110,12 +135,12 @@ Choice >
 
 Choose **2** at launch to reach the Classic menu shown above, then **1** to investigate. For a short presentation, choose **10** and enter `Rehearsal.vcase`. Select **9** to save progress under a new name. Choose **8** to print or export the report. Saves and reports are plaintext.
 
-The console ZIP contains an unsigned Windows x64 build. The playthrough was tested on Linux. Windows runtime verification is pending.
+The console ZIP contains an unsigned Windows x64 build. It was cross-compiled with MinGW. The playthrough was tested on Linux. Windows runtime verification is pending.
 
 SHA-256 of the console ZIP
 
 ```text
-2c33b7dcfbf66d7e444f2801866bec4b00cf88fc4cd36422394e8c1b47dd29d8
+c3aa0abd213e75f8ddb027420262b1d9b2a12c78fefc4886067136a7552b228d
 ```
 
 ### Plain text output
@@ -154,8 +179,8 @@ To see how collecting a new exhibit changes the report, add `investigation.colle
 
 These steps launch the graphical desktop edition.
 
-1. Download the [demo ZIP](demo/VESTIGE-Windows-x64.zip). If GitHub shows the file page, choose **Download raw file**.
-2. Extract the ZIP and open **VESTIGE.exe** on Windows 10 or 11 x64.
+1. Download the [demo ZIP](demo/findcrime-windows-x64.zip). If GitHub shows the file page, choose **Download raw file**.
+2. Extract the ZIP and open **findcrime.exe** on Windows 10 or 11 x64.
 3. Start fresh from **Overview**, or choose **Load case → Rehearsal.vcase** for a presentation with all records collected and the verdict still open.
 
 The app runs offline. You only need a USB drive for the optional vault. The included executable is an unsigned student build. Review the source or build locally if you prefer. The case logic has automated tests. Windows GUI and physical USB behavior still need hands-on verification.
@@ -166,13 +191,13 @@ The app runs offline. You only need a USB drive for the optional vault. The incl
 Open PowerShell in the download folder and run the following command.
 
 ```powershell
-Get-FileHash .\VESTIGE-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\findcrime-windows-x64.zip -Algorithm SHA256
 ```
 
 Expected SHA-256 for the packaged demo
 
 ```text
-e11b9e288372c16b75f0edb04ef0338f2fb6b8f21175a5079e5a8f246a086cb4
+ed6d414284f7265a8c66e149703d429bd87b1ec3604a561ff1e69bbbb9a946a9
 ```
 
 A matching hash checks that the downloaded bytes match this version. It does not authenticate the publisher.
@@ -299,10 +324,10 @@ Install the Desktop development with C++ workload, Windows SDK and CMake tools. 
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
-.\build\Release\VESTIGE.exe
+.\build\Release\findcrime.exe
 ```
 
-[CMakeLists.txt](CMakeLists.txt) builds separate targets for the desktop, console and tests. Choose **VestigeConsole** in Visual Studio for terminal play or **VESTIGE** for the GUI. To compile only the terminal game from Developer PowerShell, run `cl /std:c++17 /EHsc Console.cpp /Fe:VestigeConsole.exe` from the source directory.
+[CMakeLists.txt](CMakeLists.txt) builds separate targets for the desktop, console and tests. Choose **findcrime-console** in Visual Studio for terminal play or **FINDCRIME** for the GUI. To compile only the terminal game from Developer PowerShell, run `cl /std:c++17 /EHsc Console.cpp /Fe:findcrime-console.exe` from the source directory.
 
 </details>
 
@@ -313,7 +338,7 @@ ctest --test-dir build -C Release --output-on-failure
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
-./build/VestigeConsole
+./build/findcrime-console
 ```
 
 [Tests.cpp](Tests.cpp) checks journal matching, node pairs, evidence rules, contradictions, verdicts, rank progression, chronology, reports and save validation. The Windows interface, hashing and USB notifications require separate testing.
@@ -326,4 +351,4 @@ Developed as a C++ OOP lab project by [Badarulnisa](https://github.com/Badarulni
 
 The Windows USB module adapts the workflow of [Muhammad Mubeen’s USB Hardware Lock](https://github.com/Muhammad-Mubeen045/USB-HARDWARE-LOCK). The [original MIT notice](LICENSE) is included.
 
-[Return to the top](#vestige)
+[Return to the top](#findcrime)

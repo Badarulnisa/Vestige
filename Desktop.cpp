@@ -428,7 +428,7 @@ class Workstation
         line(32, 43, 46, 19, gold, 3);
         line(27, 19, 32, 28, gold, 3);
         line(32, 28, 37, 19, gold, 3);
-        text(57, 17, 139, L"V E S T I G E", 20);
+        text(57, 17, 139, L"F I N D C R I M E", 20);
         code(217, 23, 410,
              page == 9 || page == 10 ? L"INVESTIGATION   /   LOCAL WORKSPACE"
                                      : L"TRAINING   /   NEXORA TECHNOLOGIES",
@@ -497,7 +497,7 @@ class Workstation
         }
         line(194, 663, W, 663);
         code(216, 671, 710,
-             L"VESTIGE   /   NATIVE C++17     +     " + num(c.evidence().size()) +
+             L"FINDCRIME   /   NATIVE C++17     +     " + num(c.evidence().size()) +
                  L" EXHIBITS     +     " + num(c.interviewCount()) + L" INTERVIEWS");
         code(970, 671, 176, L"OFFLINE    /    x64", pine);
     }
@@ -509,7 +509,7 @@ class Workstation
         f.hwndOwner = win;
         f.lpstrFile = path;
         f.nMaxFile = 1024;
-        f.lpstrFilter = state  ? L"VESTIGE case\0*.vcase\0\0"
+        f.lpstrFilter = state  ? L"FINDCRIME case\0*.vcase\0\0"
                         : save ? L"Text report\0*.txt\0\0"
                                : L"All files\0*.*\0\0";
         f.lpstrDefExt = state ? L"vcase" : save ? L"txt" : nullptr;
@@ -519,7 +519,7 @@ class Workstation
     }
     void info(const Text &msg)
     {
-        MessageBoxW(win, msg.c_str(), L"VESTIGE", MB_OK | MB_ICONINFORMATION);
+        MessageBoxW(win, msg.c_str(), L"FINDCRIME", MB_OK | MB_ICONINFORMATION);
     }
     void output(const Text &s, bool state = false)
     {
@@ -669,7 +669,7 @@ class Workstation
         }
         if (id == 805 || id == 806)
         {
-            Text log = L"VESTIGE   /   SESSION ACTIVITY\n";
+            Text log = L"FINDCRIME   /   SESSION ACTIVITY\n";
             for (auto &s : audit)
                 log += s + L"\n";
             if (id == 805)
@@ -858,14 +858,14 @@ class Workstation
             }
             catch (const std::exception &e)
             {
-                MessageBoxA(win, e.what(), "VESTIGE", MB_ICONWARNING);
+                MessageBoxA(win, e.what(), "FINDCRIME", MB_ICONWARNING);
             }
             InvalidateRect(win, nullptr, FALSE);
             UpdateWindow(win);
             return 0;
         case WM_CLOSE:
             if (MessageBoxW(win,
-                            L"Exit VESTIGE? Unsaved case progress and session tools will be cleared.",
+                            L"Exit FINDCRIME? Unsaved case progress and session tools will be cleared.",
                             L"Exit", MB_YESNO | MB_DEFBUTTON2) == IDYES)
                 DestroyWindow(win);
             return 0;
@@ -895,13 +895,13 @@ class Workstation
         wc.lpfnWndProc = route;
         wc.hInstance = app;
         wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
-        wc.lpszClassName = L"VestigeDesktop";
+        wc.lpszClassName = L"FindCrimeDesktop";
         RegisterClassW(&wc);
         RECT work{};
         SystemParametersInfoW(SPI_GETWORKAREA, 0, &work, 0);
         int width = std::min(1180, int(work.right - work.left)),
             height = std::min(740, int(work.bottom - work.top));
-        if (!CreateWindowW(wc.lpszClassName, L"VESTIGE     /     Digital Forensics Workstation",
+        if (!CreateWindowW(wc.lpszClassName, L"FINDCRIME     /     Digital Forensics Workstation",
                            WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
                            work.left + (work.right - work.left - width) / 2,
                            work.top + (work.bottom - work.top - height) / 2, width, height, nullptr,

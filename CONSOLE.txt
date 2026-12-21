@@ -1,9 +1,9 @@
 For The Black Ledger campaign read PLAY.txt. These steps cover Classic.
 Choose 2 at the first console menu to reach the Classic controls.
 
-VESTIGE   /   CONSOLE EDITION     |     Windows x64
+FINDCRIME   /   CONSOLE EDITION     |     Windows x64
 Extract the ZIP first. Open PowerShell in the extracted folder.
-Run .\VestigeConsole.exe or double-click it in File Explorer.
+Run .\findcrime-console.exe or double-click it in File Explorer.
 
 1. Choose 1 to visit the crime scene. Choose 3 for the cameras.
 2. Enter 7 for EV-07. Type y to collect it. Enter 0 twice to go back.
@@ -19,5 +19,5 @@ Relative paths use the terminal's working directory. Saves and reports
 are unencrypted. Use fictional data. The GUI uses the same case format.
 USB Vault, file inspection and research tools remain in the desktop app.
 
-C++ source: Console.cpp and Investigation.hpp in Badarulnisa/Vestige.
+C++ source: Console.cpp and Investigation.hpp in Badarulnisa/findcrime.
 This is an unsigned, cross-compiled student build.

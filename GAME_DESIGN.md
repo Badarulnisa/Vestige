@@ -1,4 +1,4 @@
-# VESTIGE · The Black Ledger
+# FINDCRIME · The Black Ledger
 
 A single authored mystery about the gap between a person's name and their actions. The player directs investigator Zain Mirza in third person. Ayesha Noor works alongside him. Classic mode remains a separate short exercise.
 

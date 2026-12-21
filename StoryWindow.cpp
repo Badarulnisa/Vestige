@@ -121,10 +121,10 @@ void showCampaign(HWND owner)
     wc.lpfnWndProc = procedure;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
-    wc.lpszClassName = L"VestigeLedger";
+    wc.lpszClassName = L"FindCrimeLedger";
     RegisterClassW(&wc);
     HWND h = CreateWindowW(wc.lpszClassName,
-                           L"VESTIGE    /    Story campaign    /    Type a command and press Enter",
+                           L"FINDCRIME    /    Story campaign    /    Type a command and press Enter",
                            WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, 915, 630,
                            owner, nullptr, wc.hInstance, nullptr);
     if (!h)

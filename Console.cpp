@@ -247,7 +247,7 @@ class ConsoleGame
     void menu()
     {
         std::cout << "\n=========================================================\n"
-                     "  V E S T I G E    /    001    THE MIDNIGHT BREACH\n"
+                     "  F I N D C R I M E    /    001    THE MIDNIGHT BREACH\n"
                      "=========================================================\n"
                      "  Evidence "
                   << game.evidence().size() << "/12   Interviews " << game.interviewCount() << "/5   "
@@ -344,7 +344,7 @@ int main()
     std::string line;
     while (true)
     {
-        std::cout << "\nV E S T I G E     /     CASE FILES\n\n1   The Black Ledger  /  Story "
+        std::cout << "\nF I N D C R I M E     /     CASE FILES\n\n1   The Black Ledger  /  Story "
                      "campaign\n2   Classic  /  The Midnight Breach\n0   Exit\n> ";
         if (!std::getline(std::cin, line) || line == "0")
             break;

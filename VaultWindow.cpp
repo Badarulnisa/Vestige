@@ -69,12 +69,12 @@ Path choose(bool save, bool encrypted)
     of.hwndOwner = window;
     of.lpstrFile = buffer;
     of.nMaxFile = 1024;
-    of.lpstrFilter = encrypted ? L"VESTIGE vault (*.vst)\0*.vst\0\0" : L"All files\0*.*\0\0";
+    of.lpstrFilter = encrypted ? L"FINDCRIME vault (*.vst)\0*.vst\0\0" : L"All files\0*.*\0\0";
     of.lpstrDefExt = encrypted ? L"vst" : nullptr;
     of.lpstrTitle = save ? (encrypted ? L"Save encrypted copy under a new name"
                                       : L"Restore unprotected copy with original extension")
                          : (encrypted ? L"Open protected case"
-                                      : L"Select a VESTIGE report, ZIP or file up to 16 MiB");
+                                      : L"Select a FINDCRIME report, ZIP or file up to 16 MiB");
     of.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | (save ? 0 : OFN_FILEMUSTEXIST);
     return (save ? GetSaveFileNameW(&of) : GetOpenFileNameW(&of)) ? Path(buffer) : Path();
 }
@@ -191,7 +191,7 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l)
             catch (const std::exception &e)
             {
                 lockNow();
-                MessageBoxA(h, e.what(), "VESTIGE", MB_ICONWARNING);
+                MessageBoxA(h, e.what(), "FINDCRIME", MB_ICONWARNING);
             }
         }
         else if (LOWORD(w) == 10 && HIWORD(w) == CBN_SELCHANGE)
@@ -249,7 +249,7 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l)
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(h, &ps);
         SetBkMode(dc, TRANSPARENT);
-        label(dc, 28, 22, L"V E S T I G E", title, gold);
+        label(dc, 28, 22, L"F I N D C R I M E", title, gold);
         label(dc, 250, 31, L"CASE SECURITY    /    USB VAULT     +     WINDOWS", mono, text);
         label(dc, 28, 86, L"01   KEY DRIVE", mono, gold);
         label(dc, 248, 86, L"02   CASE FILES", mono, gold);
@@ -310,7 +310,7 @@ void showVault(HWND owner)
     WNDCLASSW wc{};
     wc.hInstance = app;
     wc.lpfnWndProc = proc;
-    wc.lpszClassName = L"VestigeVault";
+    wc.lpszClassName = L"FindCrimeVault";
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wc.hbrBackground = bg;
     RegisterClassW(&wc);
@@ -320,7 +320,7 @@ void showVault(HWND owner)
     normal = font(17, L"Segoe UI");
     mono = font(15, L"Consolas");
     title = font(28, L"Segoe UI Semibold");
-    window = CreateWindowW(wc.lpszClassName, L"VESTIGE   /   USB Vault",
+    window = CreateWindowW(wc.lpszClassName, L"FINDCRIME   /   USB Vault",
                            WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN, CW_USEDEFAULT,
                            CW_USEDEFAULT, 846, 610, owner, nullptr, app, nullptr);
     if (!window)
@@ -336,7 +336,7 @@ void showVault(HWND owner)
     if (!WTSRegisterSessionNotification(window, NOTIFY_FOR_THIS_SESSION) ||
         !SetTimer(window, 1, 700, nullptr))
     {
-        MessageBoxW(window, L"Session monitoring unavailable. Try again after signing in.", L"VESTIGE",
+        MessageBoxW(window, L"Session monitoring unavailable. Try again after signing in.", L"FINDCRIME",
                     MB_ICONERROR);
         DestroyWindow(window);
         window = nullptr;

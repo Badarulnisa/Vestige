@@ -1,10 +1,10 @@
 For The Black Ledger, use Story campaign in the toolbar and see PLAY.txt.
 The walkthrough below applies to Classic and contains spoilers.
 
-VESTIGE   /   DIGITAL FORENSICS WORKSTATION
+FINDCRIME   /   DIGITAL FORENSICS WORKSTATION
 C++17 OOP lab     |     Windows 10 or 11, x64     |     Offline
 
-Extract the entire ZIP. Open VESTIGE.exe. No HTML, browser, Python or
+Extract the entire ZIP. Open findcrime.exe. No HTML, browser, Python or
 separate GUI toolkit is required. This is an unsigned student build.
 Use fictional data and rehearse on your Windows machine before class.
 
@@ -70,14 +70,14 @@ in LICENSE. Inspiration: github.com/Muhammad-Mubeen045/USB-HARDWARE-LOCK
 BUILD AND TEST
 
 Use Visual Studio 2022 with Desktop development with C++ and CMake.
-Open the extracted VESTIGE folder in Visual Studio or run from a
+Open the extracted FINDCRIME folder in Visual Studio or run from a
 Developer PowerShell in that folder:
 
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 
-Run build/Release/VESTIGE.exe for the GUI or build/Release/VestigeConsole.exe
+Run build/Release/findcrime.exe for the GUI or build/Release/findcrime-console.exe
 for terminal play. Tests.cpp has a separate main function.
 Do not compile it into the desktop executable. Non-Windows systems
 build the console and case tests. Supplied GUI binary cross-compiled

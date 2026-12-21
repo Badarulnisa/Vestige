@@ -1,4 +1,4 @@
-[VESTIGE](../../README.md)　 /　 [Case map](../../README.md#choose-your-first-lead)　 /　 [Interviews](interviews.md)　 /　 [Verdict](verdict.md)
+[FINDCRIME](../../README.md)　 /　 [Case map](../../README.md#choose-your-first-lead)　 /　 [Interviews](interviews.md)　 /　 [Verdict](verdict.md)
 
 ![Final review](proof.svg)
 

@@ -1,6 +1,6 @@
-# Build brief · VESTIGE / The Black Ledger
+# Build brief · FINDCRIME / The Black Ledger
 
-Work inside Badarulnisa/Vestige. Read GAME_DESIGN.md, STORY_BIBLE.md, FULL_SCRIPT.md and PLAY.txt first. Build one offline C++17 detective campaign for a university OOP demonstration. The manuscript is canonical. Preserve the existing four chapters, Classic investigation, file imports, OSINT journal, case creator, .vcase saves and USB Vault. Use fictional exhibits only in story mode. Never read personal files to create clues.
+Work inside Badarulnisa/findcrime. Read GAME_DESIGN.md, STORY_BIBLE.md, FULL_SCRIPT.md and PLAY.txt first. Build one offline C++17 detective campaign for a university OOP demonstration. The manuscript is canonical. Preserve the existing four chapters, Classic investigation, file imports, OSINT journal, case creator, .vcase saves and USB Vault. Use fictional exhibits only in story mode. Never read personal files to create clues.
 
 Direct Zain Mirza in third person. Reveal the next chapter only after investigation. Cover five acts of four chapters, six exhibits and two challengeable testimonies per chapter. Give each witness an initial claim and a specific reaction to a previously examined exhibit. Keep the evidence distinct from the investigator's inference. Allow a wrong theory to be revised. Require the chapter puzzle, one successful witness challenge (Sara in chapter 2) and the supported theory with its two records in either order. Require an explicit D 1 or D 2 decision. Carry decisions and optional discoveries forward. Apply the six ending rules in script order. Preserve uncertainty about the shared login.
 

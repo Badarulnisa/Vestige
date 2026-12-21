@@ -1,10 +1,10 @@
-VESTIGE   /   THE BLACK LEDGER   /   ACTS I-V
+FINDCRIME   /   THE BLACK LEDGER   /   ACTS I-V
 
 Extract the archive before playing. The Windows x64 builds are unsigned.
 No installation, USB or network connection is needed for the story.
 
-VestigeConsole.exe    Choose 1 for campaign or 2 for Classic.
-VESTIGE.exe           Select Story campaign on the top toolbar.
+findcrime-console.exe    Choose 1 for campaign or 2 for Classic.
+findcrime.exe           Select Story campaign on the top toolbar.
                       The original dashboard remains the Classic case.
 
 In either campaign menu, type a number and press Enter.

@@ -155,7 +155,7 @@ class Campaign
     string report() const
     {
         std::ostringstream out;
-        out << "VESTIGE / THE BLACK LEDGER / FICTIONAL TRAINING REPORT\n" << status() << "\n";
+        out << "FINDCRIME / THE BLACK LEDGER / FICTIONAL TRAINING REPORT\n" << status() << "\n";
         for (int j = 0; j <= std::min(part, 19); j++)
         {
             auto c = scene(j, choices);

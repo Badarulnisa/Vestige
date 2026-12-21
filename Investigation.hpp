@@ -364,7 +364,7 @@ class ReportGenerator
   public:
     static Text build(const Investigation &c)
     {
-        Text out = L"VESTIGE    /    001    /    THE MIDNIGHT BREACH\nNexora Technologies   |   "
+        Text out = L"FINDCRIME    /    001    /    THE MIDNIGHT BREACH\nNexora Technologies   |   "
                    L"December 2026   |   Fictional exercise\n\n";
         for (int i : c.timeline())
         {
