@@ -1,5 +1,5 @@
 For The Black Ledger campaign read PLAY.txt. These steps cover Classic.
-Choose 2 at the first console menu to reach the Classic controls.
+Select Classic investigation on the title screen. With --plain choose 2.
 
 FINDCRIME   /   CONSOLE EDITION     |     Windows x64
 Extract the ZIP first. Open PowerShell in the extracted folder.

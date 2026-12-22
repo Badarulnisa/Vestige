@@ -33,14 +33,17 @@ inline Chapter scene(int chapter, int choices)
         return later(chapter, choices);
     if (chapter == 0)
         return {
-            "03:17 AM",
-            "Rain has washed the chalk off the parking bays. Upstairs, a printer spits out the same "
-            "page again and again. Zain Mirza pulls it free. It is a dismissal notice for Ali Khan. The "
-            "signature line is still warm.\n\nAyesha calls. 'They wrote the incident report before "
-            "anyone checked the machine. Find out what happened before HR gets here.'",
-            "Establish how the archive left PC-04. Pair the session record with the transfer receipt.",
-            {{{"PC-04 / session", "02:10  ALI.K resumed locally. No password challenge. The previous "
-                                  "session began at 18:40."},
+            "The open session",
+            "03:17 AM. Zain Mirza finds a dismissal letter in the finance printer. The name at the top "
+            "is Ali Khan, the analyst who normally sits here. Ali is still outside in the rain, waiting "
+            "for someone to let him back in.\n\n"
+            "Ayesha Noor, your partner, calls. 'At 02:34 a restricted file called ACQUISITION.ZIP left "
+            "PC-04 under Ali's name. HR thinks he stole it. Before they sack him, find out how it left. "
+            "I'll handle HR.'",
+            "How did the archive leave PC-04? Separate the account from the person using it.",
+            {{{"PC-04 / session",
+               "02:10  The ALI.K session resumed at the keyboard. No new password or sign-in. This same "
+               "session began at 18:40."},
               {"Lobby / frame 810",
                "23:58  Ali leaves carrying a blue folder. This camera cannot see the east door."},
               {"Device log", "02:15  Removable drive VX-8821 attached as E: on PC-04. No second "
@@ -51,10 +54,11 @@ inline Chapter scene(int chapter, int choices)
                                 "account name. The first guard report was logged at 03:09."},
               {"Desk photograph", "An empty coffee cup hides a yellow adhesive label. On the underside "
                                   "Zain reads '47 / DO NOT RETIRE'. He photographs it."}}},
-            {{{"Ali", "I logged out. I always do.", 1,
-               "Ali rubs the blue folder. 'The printer froze. I left the session open. I thought I "
+            {{{"Ali", "I signed out before I went downstairs. I remember reaching for the mouse.", 1,
+               "Ali looks down. 'The printer froze. I went for help and left the session open. I "
+               "thought I "
                "would be gone a minute.'"},
-              {"Bilal", "I wrote the first report. Management heard from me.", 5,
+              {"Bilal", "I rang management at 03:09. That was the first they knew of it.", 5,
                "'Then how did they print that before I called?' Bilal looks up at the dome camera."}}},
             "How many whole minutes passed between drive attachment and copy completion?",
             "19",
@@ -67,9 +71,11 @@ inline Chapter scene(int chapter, int choices)
             2,
             1,
             4,
-            "Zain circles the word 'someone'. The guard returns with a still. A woman sits in Ali's "
+            "The file went to a USB drive through Ali's open session. We still need to identify the "
+            "operator. A guard hands Zain a still. A woman sits in Ali's "
             "chair. A phone glows against her cheek.",
-            "Kamran wants the machine back. Which record should Zain preserve first?",
+            "Kamran, the inquiry director, wants the machine back. Which record should Zain preserve "
+            "first?",
             "Preserve the original camera reel",
             "Secure a signed copy of the premature dismissal notice",
             "I checked the print service. It runs independently of Ali's login. His account could stay "
@@ -77,8 +83,9 @@ inline Chapter scene(int chapter, int choices)
     if (chapter == 1)
         return {
             "The woman in the footage",
-            string("Zain finds Sara Malik watching rain collect in a crack in the interview-room glass. "
-                   "'Do you know how long a company keeps someone on payroll after they leave?' she "
+            string("The guard recognizes Sara Malik, who signs out the office drives. She asks Zain to "
+                   "shut the door. "
+                   "'Is my brother Danish in trouble too?' she "
                    "asks.\n\n") +
                 ((choices & 1) ? "The original reel shows her waiting for a call."
                                : "The signed notice is safe. Ayesha salvaged two frames before the "
@@ -180,8 +187,9 @@ inline Chapter scene(int chapter, int choices)
             "those words first existed."};
     return {
         "The impossible login",
-        string("Zain pins a badge photograph beside the personnel record. Both say NX-0047. The number "
-               "has just lit up on the live session monitor. ") +
+        string("Zain pins a badge photograph beside the personnel record. Both say NX-0047. A login "
+               "under that number "
+               "appears in the overnight activity log. ") +
             ((choices & 4)
                  ? "Ayesha sends the preserved route. It ends at the company's own reception desk."
                  : "Ayesha sends a personnel amendment. The signature belongs to a departmental "

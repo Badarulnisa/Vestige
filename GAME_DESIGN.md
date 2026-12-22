@@ -18,7 +18,7 @@ Future chapters should add typed relationships with explanations, separate fact 
 
 ## Playable scope
 
-The five acts each contain four chronological chapters. Use the numbers on the evidence desk in any order. Chapters share one timeline. Decisions can change the next opening or testimony, while both routes lead to the next investigation. This keeps one consistent solution across six epilogues.
+The five acts each contain four chronological chapters. Inspect the cards at the scene in any order. Chapters share one timeline. Decisions can change the next opening or testimony, while both routes lead to the next investigation. This keeps one consistent solution across six epilogues.
 
 | Act | Chapters | Question | Forensic technique |
 |---|---|---|---|
@@ -28,13 +28,13 @@ The five acts each contain four chronological chapters. Use the numbers on the e
 | IV · The Investigator | 13–16 | Can Zain trust his own earlier report? | Audit custody, substitutions and conflicting statements |
 | V · The Black Ledger | 17–20 | Which claims can the panel sustain? | Attribute actions, corroborate orders and trace payments |
 
-Each scene contains six written exhibits, two interviews, two possible confrontations, a puzzle, three theories, a decision, and partner guidance. Camera frames and recordings are represented by written observations and transcripts. In both C++ views the player types commands. The desktop adds access to the native workbench and USB Vault. No server, generative model or network connection participates in the mystery.
+Each scene contains six written exhibits, two interviews, two possible confrontations, a puzzle, three theories, a decision, and partner guidance. Camera frames and recordings are represented by written observations and transcripts. Both frontends support click targets and keyboard navigation. Players type analysis answers and notes. The console also supports line commands with `--plain`. The desktop adds access to the native workbench and USB Vault. No server, generative model or network connection participates in the mystery.
 
 ## Feedback and scoring
 
 A new record costs two story minutes, an initial interview five, a successful new confrontation three and a submitted puzzle answer two. Choosing the next course of action adds five. Ayesha calls after four story minutes when assigned. The case clock measures investigation effort. Recorded timestamps refer to evidence, independent of play speed.
 
-Each accepted finding earns 100 XP. Inspect all six records for 20 extra, avoid hints for 10 and avoid recorded errors for 10. Investigator starts at 700 and Lead detective at 2000. Maximum 2800. Expert hides the detailed objective. Hints affect XP, while conduct and evidence affect the ending. A manual save before a decision lets the player compare consequences.
+Each accepted finding earns 100 XP. Inspect all six records for 20 extra, avoid hints for 10 and avoid recorded errors for 10. Investigator starts at 700 and Lead detective at 2000. Maximum 2800. All modes show the investigation question. Expert limits hint requests to one per chapter. Hints affect XP, while conduct and evidence affect the ending. A manual save before a decision lets the player compare consequences.
 
 ## Lab demonstration
 

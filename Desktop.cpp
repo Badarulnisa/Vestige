@@ -7,6 +7,7 @@
 #include <functional>
 void showVault(HWND);
 void showCampaign(HWND);
+bool isCampaign(HWND);
 namespace
 {
 constexpr COLORREF bg = RGB(12, 15, 18), slate = RGB(18, 23, 27), edge = RGB(44, 53, 60),
@@ -907,18 +908,18 @@ class Workstation
                            work.top + (work.bottom - work.top - height) / 2, width, height, nullptr,
                            nullptr, app, this))
             return 1;
-        ShowWindow(win, SW_SHOW);
+        showCampaign(win);
         UpdateWindow(win);
         MSG msg{};
         while (GetMessageW(&msg, nullptr, 0, 0) > 0)
         {
             HWND root = GetAncestor(msg.hwnd, GA_ROOT);
-            if (root && root != win && msg.message == WM_KEYDOWN && msg.wParam == VK_ESCAPE)
+            if (root && root != win && !isCampaign(root) && msg.message == WM_KEYDOWN && msg.wParam == VK_ESCAPE)
             {
                 SendMessageW(root, WM_CLOSE, 0, 0);
                 continue;
             }
-            if (root && root != win && IsDialogMessageW(root, &msg))
+            if (root && root != win && !isCampaign(root) && IsDialogMessageW(root, &msg))
                 continue;
             TranslateMessage(&msg);
             DispatchMessageW(&msg);

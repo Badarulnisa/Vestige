@@ -1,15 +1,11 @@
-// Terminal frontend. All case state and verdict rules live in Investigation.hpp.
+// The interactive campaign and Classic share this console entry point.
 #include "Investigation.hpp"
-#include "Session.hpp"
+#include "Terminal.hpp"
 #include <codecvt>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <locale>
-#ifdef _WIN32
-#define NOMINMAX
-#include <windows.h>
-#endif
 
 namespace
 {
@@ -334,15 +330,34 @@ class ConsoleGame
     }
 };
 } // namespace
-int main()
+int main(int argc, char **argv)
 {
 #ifdef _WIN32
     auto input = GetConsoleCP(), output = GetConsoleOutputCP();
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 #endif
+    bool plain = argc > 1 && std::string(argv[1]) == "--plain";
+    while (!plain)
+    {
+        ledger::Desk::Exit result;
+        {
+            ledger::Terminal terminal;
+            if (!terminal.ready())
+            {
+                plain = true;
+                break;
+            }
+            result = terminal.play();
+        }
+        if (result != ledger::Desk::classic)
+            break;
+        ConsoleGame().run();
+        if (!std::cin)
+            break;
+    }
     std::string line;
-    while (true)
+    while (plain)
     {
         std::cout << "\nF I N D C R I M E     /     CASE FILES\n\n1   The Black Ledger  /  Story "
                      "campaign\n2   Classic  /  The Midnight Breach\n0   Exit\n> ";

@@ -8,4 +8,4 @@
 | Windows | x64 console and desktop cross-builds. Physical Windows rehearsal still required |
 | Rehearsal | Check keyboard, scrolling, resize, cross-edition Continue, report export and USB removal using fictional data |
 
-Optional future work includes audio, a graphical campaign evidence board and specialist profiles. See GAME_DESIGN.md for scope.
+Optional future work includes audio and specialist profiles. See GAME_DESIGN.md for scope.

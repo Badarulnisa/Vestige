@@ -1,44 +1,49 @@
-FINDCRIME   /   THE BLACK LEDGER   /   ACTS I-V
+FINDCRIME   /   THE BLACK LEDGER
+Windows x64  |  C++17  |  Offline  |  Student build, unsigned
 
-Extract the archive before playing. The Windows x64 builds are unsigned.
-No installation, USB or network connection is needed for the story.
+Extract the ZIP before opening either findcrime-console.exe or findcrime.exe.
+Choose Start a new case, then Rookie. No USB or network connection is needed.
 
-findcrime-console.exe    Choose 1 for campaign or 2 for Classic.
-findcrime.exe           Select Story campaign on the top toolbar.
-                      The original dashboard remains the Classic case.
+YOUR ASSIGNMENT
+You direct Zain Mirza in Lahore. A restricted file left Ali's computer while
+his account was active. HR is ready to fire him. Work out how the file left.
+Who used the computer and why are separate questions for later chapters.
 
-In either campaign menu, type a number and press Enter.
-1 Rookie    2 Detective    3 Expert    4 Continue    5-7 Load manual slots
-A new game replaces autosave. Use S 1 before experimenting with choices.
-Use one frontend at a time. Both programs write to the same saves.
+HOW TO PLAY
+Click an action or use the arrow keys and Enter. Escape goes back.
+Page Up and Page Down scroll the file. The wheel scrolls text over the file
+and moves the selection over the actions. Type only at the green input bar.
+Use a terminal at least 68 columns by 20 rows. Try 108 by 32 for larger cards.
+Windows Terminal or a standard Windows console works best. If the terminal
+intercepts clicks, use the arrows. --plain selects the older text commands.
 
-FIRST FIVE MINUTES
-1     Inspect the PC-04 session.
-7     Interview Ali.
-7 1   Show Ali the session record. Listen for the change in his account.
-A     Ask Ayesha to check a lead. Read new exhibits while she works.
-P     See the technical puzzle. Use P followed by your answer.
-H     Request a hint. Repeating H on Rookie will give stronger guidance.
+YOUR FIRST LEAD
+1   Inspect the scene. Open the lobby camera and look at the timestamp.
+2   Question Ali. Select the lobby frame to show it to him.
+3   Listen for what the camera cannot tell you. Collect more evidence.
+4   Return to Ali with a source that tests his claim about signing out.
+5   Visit the Analysis bench. Open each source, then type the result.
+6   Compare two records. Choose a theory and check both sources before
+    selecting File this finding. You can replace either record and try again.
+7   Save a slot before choosing what to do next if you want to replay it.
 
-FIELD GUIDE
-1-6   Read records. A plus marks a record already seen.
-7-8   Talk to a character. Type witness number, space, exhibit number
-      to present a record you have examined.
-B     Read the current opening again.
-N     Read notes. N followed by text adds a note.
-M     Review decisions from earlier chapters.
-F     List possible findings. Enter F followed by the theory number
-      and two different record numbers separated by spaces.
-D     Review choices after filing. D 1 or D 2 commits a choice.
-R     Review the full report. In the desktop window scroll to read.
-E     Export the report as plain text, including after the epilogue.
-S 1   Save to manual slot 1. Slots 2 and 3 work the same way.
-0     Return to menu. Use 4 to resume the current autosave.
+A plus beside an item means you inspected it. The question at the top is
+the goal. The green line near the bottom suggests the next action.
+The clock advances when you act. There is no real-time deadline.
+Call Ayesha to have her check a lead while you work. Hints are separate.
+Rookie allows unlimited hints, Detective two per chapter and Expert one.
 
-Reports and saves are stored under %LOCALAPPDATA%\Vestige\Ledger.
-On the desktop choose USB Vault, select a previously registered drive,
-then Seal a copy and pick the exported report. Keep the original safe.
-Only the sealed copy is protected. Never use evidence media as a key.
+CASE FILES
+Open Case files & saves to read the scene again, add notes, review decisions,
+export a plain text report or write a manual save. There are three slots.
+Both editions share the same autosave. Close one before opening the other.
+The original folder stays in place for save compatibility.
+  Windows   %LOCALAPPDATA%\Vestige\Ledger
+  Linux     ~/.vestige/ledger
+Use fictional data. Saves and exports are plain text. The optional desktop USB
+Vault can seal a separate copy of a report. It leaves the original in place.
 
-All characters and cases are fictional. Five acts, twenty chapters, six endings.
-The case clock follows actions. No deadline runs while you are reading.
+CLASSIC
+The Midnight Breach is a separate short exercise with its own .vcase saves.
+Choose Classic from the title screen for the original investigation.
+The desktop forensic tools and USB Vault are still available there.

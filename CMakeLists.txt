@@ -22,3 +22,5 @@ add_test(NAME ConsolePlaythrough COMMAND ${CMAKE_COMMAND}
   -DAPP=$<TARGET_FILE:findcrime-console> -P ${CMAKE_CURRENT_SOURCE_DIR}/ConsoleTest.cmake)
 add_executable(CampaignTests CampaignTests.cpp Campaign.hpp Story.hpp LaterActs.hpp)
 add_test(NAME CampaignPaths COMMAND CampaignTests)
+add_executable(DeskTests DeskTests.cpp Desk.hpp Interviews.hpp Screen.hpp)
+add_test(NAME InteractiveDesk COMMAND DeskTests)

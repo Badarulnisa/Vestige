@@ -1,29 +1,35 @@
 # Anatomy of a turn
 
-Both programs link the same campaign headers. The desktop opens a dedicated text window alongside the original dashboard.
+Both editions present the same story, witness dialogue, board and saves.
 
 ```mermaid
 flowchart TD
-  Console[Console.cpp] --> Session
-  Window[StoryWindow.cpp] --> Session
+  Terminal["Terminal.hpp · keyboard and mouse"] --> Screen
+  Window["StoryWindow.cpp · Windows GDI"] --> Screen
+  Screen["Screen · layout, focus and hit testing"] --> Desk
+  Desk["Desk · pages and investigation actions"] --> Session
   Session --> Campaign
-  Session --> Files[Autosave and manual slots]
-  Campaign --> Chapter[Story.hpp]
-  Campaign --> Progress[Twenty chapter records]
-  Campaign --> Report[Training report]
+  Session --> Files["Autosave, slots and reports"]
+  Campaign --> Script["Story and LaterActs · 20 chapters"]
+  Campaign --> Interviews["Interviews · goals and dialogue"]
+  Campaign --> Progress["Evidence, decisions and notes"]
 ```
 
-- **Session.hpp** handles the difficulty menu, input routing, save slots and exports. It owns one Campaign. It catches storage exceptions and displays them to the player.
-- **Campaign.hpp** keeps choices, clock, notes and Progress private. Each chapter tracks six record bits and two bits each for conversations and successful challenges. The current part selects a Chapter. The choice flags select conditional text.
-- **Story.hpp and LaterActs.hpp** supplies authored records, witness responses, puzzles, supported findings and choices. The chapter data is shared by both interfaces.
-- **Investigation.hpp** runs Classic separately. Evidence subclasses implement the pure virtual analyze function. The campaign uses composition and value objects. It does not require a second inheritance hierarchy.
-- **StoryWindow.cpp** uses native Windows controls. VaultWindow.cpp and vault.hpp remain the desktop protection layer. The player explicitly selects an exported report to seal.
-- **CampaignTests.cpp** traverses eight routes covering all six endings across three modes. ConsoleTest.cmake checks the original interactive case. Tests.cpp exercises the original case model.
+- **Screen** lays out a page in character cells. Each visible action has a click rectangle and a keyboard selection. The terminal draws cells with ANSI colors. Win32 paints the same layout in a double-buffered GDI window.
+- **Desk** creates named actions for the current scene. It remembers which witness is speaking and which two sources are pinned. A comparison becomes a proposed finding only when the player chooses a theory. Screen position and unfiled pins are temporary.
+- **Session** owns a Campaign, handles commands and catches storage exceptions. Redirected input and `--plain` preserve the original line interface.
+- **Campaign** encapsulates the twenty progress entries, clock, difficulty, choices and notes. Each chapter tracks six records and two interviews. A bit mask carries choices into later scenes. The final resolution reads the route and selected discoveries.
+- **Story.hpp** and **LaterActs.hpp** supply the chapters, records, key admissions, analysis tasks, supported findings and decisions. **Interviews.hpp** supplies each chapter's question, source list, method, roles and exhibit-specific dialogue. Each witness has one key follow-up and five other reactions.
+- **Investigation.hpp** runs the independent Classic case. Evidence subclasses implement the pure virtual analyze function. **Desktop.cpp** hosts its forensic tools. **VaultWindow.cpp** and **vault.hpp** handle optional sealing of a separately exported report.
 
-## Presentation trace
+## Demonstrate one interaction
 
-Read record 1. Interview witness 7. Enter `7 1`. Session passes the command to Campaign, which checks the record and witness bits, compares the witness's required exhibit, unlocks a new reply and advances story time. Session writes an autosave. Switching frontends after closing the game and choosing Continue reconstructs that state from disk.
+Show Ali the lobby frame. Screen maps the click to a button. Desk passes the witness and exhibit to Session. Campaign checks that Zain inspected the record, then returns Ali's response about the limits of the camera. Show Ali the PC session instead. Campaign records a revised statement, advances story time and lets Session save. Close the game and resume. Ali's correction remains in the report.
 
-## Storage
+## Persistence and tests
 
-Windows uses the current user's LocalAppData folder under Vestige/Ledger. Other systems use ~/.vestige/ledger. Saves use LEDGER2. Older LEDGER1 saves load at their original chapter or at chapter 5 after completing Act I. Slot 0 is the autosave. Slots 1 through 3 are manual snapshots. Exports are numbered text files. The original .vcase format applies to Classic only. Use one campaign session at a time. Both frontends share save slots.
+Keep one edition open at a time. The original save paths are `%LOCALAPPDATA%\Vestige\Ledger` on Windows and `~/.vestige/ledger` elsewhere. Slot 0 is the autosave. Slots 1 through 3 are manual. LEDGER1 saves load at their original chapter or at chapter 5 after completing Act I. New saves use LEDGER2. Classic uses its own .vcase format.
+
+- **DeskTests.cpp** plays all chapters using click targets at three layouts, checks every witness and record pairing, exercises invalid submissions, notes, saves and report export.
+- **CampaignTests.cpp** covers eight routes in three difficulties, six endings, migration, invalid saves and report round trips.
+- **ConsoleTest.cmake** and **Tests.cpp** cover the original Classic game.

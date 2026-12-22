@@ -1,5 +1,14 @@
 FINDCRIME   /   OOP WALKTHROUGH
 
+CAMPAIGN DEMO
+    Open The Black Ledger on Rookie. Show Ali two records, first the
+    lobby footage and then the session history. Read the revised account.
+    Screen draws buttons and tests clicks. Desk owns a Session which owns
+    a Campaign. The campaign's private Progress tracks which records Zain
+    inspected and which statements changed. Both frontends call this model.
+    See DeskTests.cpp for a full playthrough using real click targets.
+
+CLASSIC DEMO
 Start in Investigation.hpp. The Windows drawing code is in Desktop.cpp.
 
 1   What is an object here?

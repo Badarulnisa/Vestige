@@ -1,58 +1,112 @@
-![FINDCRIME — The Midnight Breach. A transfer of 842 MB from PC-04 to VX-8821.](docs/case/title.svg)
+# FindCrime · The Black Ledger
 
-# FINDCRIME
+**03:17 AM, Lahore.** There's a dismissal letter in the printer. It names Ali Khan. Seven minutes after the letter went to print, the night guard made what he says was the first report of the theft.
 
-## Install from your terminal
+You play **Zain Mirza**, the investigator called to Nexora Technologies. A restricted archive left PC-04 at 02:34 under Ali's account. Your partner Ayesha has bought you some time with HR. **Can you prove how the file left before they fire him?**
 
-### Windows graphical edition (PowerShell, Windows 10/11 x64)
+[**Play in the console · Windows x64**](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-console-x64.zip)　·　[**Play in a window · Windows x64**](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-windows-x64.zip)　·　[Controls](PLAY.txt)　·　[Build from source](#build-and-test)
+
+![The investigation desk, showing the question, Zain's briefing and the next move](docs/campaign/briefing.png)
+
+## Start the investigation
+
+1. **Extract** the Windows ZIP. Open `findcrime-console.exe` or `findcrime.exe`. Both open the campaign. You can run the downloads without installing a compiler.
+2. Choose **Start a new case → Rookie** for unlimited hints. The question at the top stays with you. The line above the controls suggests your next move.
+3. Choose **Inspect the scene**. Open a card, then question a witness. Show them a record to test their account. Even an unconvincing exhibit can give you a lead.
+4. Use **Analysis bench** to check a detail in the records. Choose **Compare records** to pin two clues together. Pick a theory and read both sources before you file.
+5. After the finding, decide what to preserve or who to trust. The next scene remembers your choice.
+
+![Six clickable sources on the finance floor in the console game](docs/campaign/scene.png)
+
+### Try the interview here
+
+Ali says he signed out before going downstairs. You can show him the lobby footage or the PC session. **Which would test what he said?**
+
+<details>
+<summary>Show the lobby camera · 23:58</summary>
+
+Ali recognizes the blue folder under his arm. He points out that the camera can show him leaving the building. There's no view of his keyboard. What would his computer record if he left his work open?
+
+</details>
+
+<details>
+<summary>Show PC-04's session record · 02:10</summary>
+
+The account resumed at the keyboard without a new sign-in. Ali looks down. The printer had frozen and he went for help, expecting to be gone for a minute. He changes his statement. You still have to establish where the archive went.
+
+</details>
+
+<details>
+<summary>Watch the interview in the C++ console · contains a chapter one clue</summary>
+
+![Captured console play from the opening to the first revised statement](docs/campaign/interview.gif)
+
+These images render the actual terminal output from a 108 by 32 session. The Windows desktop draws the same investigation using Win32 and GDI.
+
+</details>
+
+## Controls
+
+| You want to | How to do it |
+|---|---|
+| Select an action | Click it, or use the arrow keys and Enter |
+| Read a longer record | Page Up, Page Down or the wheel over the text |
+| Go back | Escape or the lower-right control |
+| Answer a puzzle or write a note | Type at the green bar and press Enter |
+| Get unstuck | Ask for a hint or assign Ayesha a lead while you work |
+| Keep a branch to replay | Case files & saves → choose one of three slots |
+| Read or export a report | Case files & saves → Read case report or Export report |
+
+One offline story spans **five acts, twenty chapters and six endings**. You can read at your own pace. The clock advances with investigative actions. Each chapter has six records, two interviews, one technical question and a decision. The investigation will move from a missing file to a message displayed under a familiar name. Who actually pressed Send?
+
+### Returning players
+
+The campaign still reads older saves under `%LOCALAPPDATA%\Vestige\Ledger` on Windows and `~/.vestige/ledger` on Linux. Close one edition before switching. Reports and saves are plain text. For the original line interface run `.\findcrime-console.exe --plain`. Use Windows Terminal if your IDE's output pane only accepts line input. The interactive console needs at least 68 columns and 20 rows.
+
+The two ZIPs contain unsigned student builds. The campaign, layouts and terminal playthrough were tested on Linux. Windows interaction and physical USB behavior still need verification on a Windows machine.
+
+<details>
+<summary>Download and run the console from PowerShell</summary>
 
 ```powershell
-curl.exe -fLO https://github.com/Badarulnisa/findcrime/raw/main/demo/findcrime-windows-x64.zip
-Expand-Archive .\findcrime-windows-x64.zip -DestinationPath .\findcrime-gui
-.\findcrime-gui\findcrime.exe
+$folder = Join-Path $HOME "Downloads\FindCrime-Story"
+Invoke-WebRequest "https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-console-x64.zip" -OutFile "$folder.zip"
+Expand-Archive -LiteralPath "$folder.zip" -DestinationPath $folder -Force
+& "$folder\findcrime-console.exe"
 ```
 
-### Windows console edition (PowerShell)
+</details>
 
-```powershell
-curl.exe -fLO https://github.com/Badarulnisa/findcrime/raw/main/demo/findcrime-console-x64.zip
-Expand-Archive .\findcrime-console-x64.zip -DestinationPath .\findcrime-cli
-.\findcrime-cli\findcrime-console.exe
-```
+<details>
+<summary>Verify a downloaded ZIP in PowerShell</summary>
 
-### Linux or macOS (console only)
+Run `Get-FileHash -Algorithm SHA256 .\findcrime-console-x64.zip` from the download folder, substituting the desktop filename if needed.
 
-Needs Git, CMake 3.16+ and a C++17 compiler.
+| Package | SHA-256 |
+|---|---|
+| Console | `e91b8d7bb4bc5b40ac8a6bd9bf17c31ce33682640346af02cac07c644277c55c` |
+| Desktop | `b12d92ed632175d8184f8bfd56feac68f19f9e5af36c942a84b0b4e36a3de5b6` |
 
-```sh
-git clone https://github.com/Badarulnisa/findcrime.git
-cd findcrime
-cmake -S . -B build
-cmake --build build
-./build/findcrime-console
-```
+</details>
 
-The graphical edition uses Win32, so it is Windows only. The executables are unsigned.
+## The C++ project
 
-## The Black Ledger · Five acts, one case
+A shared C++17 controller creates each scene. The console processes live keyboard and mouse input. The desktop paints a native Win32 window. Neither requires a browser, a game engine, a subscription or an API key.
 
-At 03:17 Zain finds a dismissal notice printed **before** the first incident report. Direct the inquiry through 20 connected chapters. Interview witnesses, challenge statements with records, solve forensic puzzles and decide which leads to protect. Ayesha can follow a lead while you work.
+| Source | What to show in an OOP lab |
+|---|---|
+| [Desk.hpp](Desk.hpp) and [Screen.hpp](Screen.hpp) | How a click becomes an investigation action, with shared layout and focus |
+| [Session.hpp](Session.hpp) and [Campaign.hpp](Campaign.hpp) | Composition, private progress, decision history, file handling and exceptions |
+| [Interviews.hpp](Interviews.hpp) | 40 interviews, each with five contextual responses and a pivotal exchange in the chapter data |
+| [Story.hpp](Story.hpp) and [LaterActs.hpp](LaterActs.hpp) | How evidence, choices and later scenes are connected |
+| [Investigation.hpp](Investigation.hpp) | Classic's abstract evidence type, derived classes and polymorphic analysis |
+| [DeskTests.cpp](DeskTests.cpp) and [CampaignTests.cpp](CampaignTests.cpp) | Click-through checks, all 240 exhibit exchanges, 24 campaign runs and all six endings |
 
-**[Windows console](demo/findcrime-console-x64.zip)** · **[Windows desktop](demo/findcrime-windows-x64.zip)** · [Controls](PLAY.txt) · [Game design](GAME_DESIGN.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_ROADMAP.md) · [Decisions](DECISIONS.md) · [Writer spoilers](STORY_BIBLE.md)
+[Architecture](ARCHITECTURE.md) · [Game design](GAME_DESIGN.md) · [Viva notes](OOP-VIVA.txt) · [Full script with spoilers](FULL_SCRIPT.md)
 
-Extract either ZIP. In the console choose **1**, or click **Story campaign** in the desktop toolbar. Both versions take typed commands. Choose **1** for Rookie. Read record **1**, question witness **7**, then enter `7 1`. Use `?` for help. Campaign saves and reports live in `%LOCALAPPDATA%\Vestige\Ledger`. Close one edition before continuing in the other.
+## Run the demo
 
-**120 exhibits · 40 interview slots · 20 puzzles · 6 endings.** Continue a completed Act I save to begin chapter 5. Save a manual slot before trying another decision.
-
-[Complete script and solutions — spoilers](FULL_SCRIPT.md) · [Implementation prompt](BUILD_PROMPT.md)
-
-The original Classic exercise below shares some clues with the campaign. Play the campaign first to avoid spoilers.
-
-## Classic · The Midnight Breach
-
-**02:34 AM. A confidential archive just left Nexora’s finance office.** The audit log names Ali Khan’s account. Can you prove who was at the keyboard?
-
-[**Play the case**](#choose-your-first-lead) · [Desktop preview](#desktop-preview) · [C++ output](#plain-text-output)　 ·　 [Console edition](#console-edition) · [Download GUI x64](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-windows-x64.zip)　 ·　 [USB Vault](#usb-vault)　 ·　 [C++ design](#inside-the-project)　 ·　 [Build](#build-and-test)
+Both downloads above start with **The Black Ledger**. For the shorter **Midnight Breach** exercise, select **Classic investigation** in the console or **Classic & forensic tools** in the desktop edition. Classic uses a separate case and its own `.vcase` files. The rest of this section covers Classic.
 
 ## Choose your first lead
 
@@ -84,7 +138,7 @@ This short mystery runs through links and expandable files on GitHub. You keep t
 
 ---
 
-## Desktop preview
+## Classic desktop preview
 
 FINDCRIME draws its Windows interface with **C++17, Win32 and GDI**. The desktop app runs offline without a browser or HTML.
 
@@ -108,101 +162,6 @@ Follow a USB clue from the crime scene to the verdict screen. The **19-second lo
 | Read the serial number before checking the equipment register. | Compare Ali’s statement with the time his session resumed. |
 
 *Select a still to enlarge it. These Classic previews predate the Story campaign toolbar button and were rendered from the [C++ layout code](Desktop.cpp) using substitute fonts. Spacing may vary on Windows.*
-
-## Console edition
-
-Play the complete Midnight Breach investigation from the terminal. Classic uses [Investigation.hpp](Investigation.hpp) and .vcase saves. Story mode uses [Campaign.hpp](Campaign.hpp) and separate .ledger saves. The desktop edition also includes USB Vault, file inspection, the OSINT journal and case creator.
-
-See [Install from your terminal](#install-from-your-terminal).
-
-```text
-Nexora Technologies / 17 December 2026
-At 02:34 someone copied 842 MB from PC-04. Identify the operator.
-
-=========================================================
-  F I N D C R I M E    /    001    THE MIDNIGHT BREACH
-=========================================================
-  Evidence 2/12   Interviews 0/5   Open case
-
-  1  Crime scene           6  Case notes
-  2  Interviews            7  Submit verdict
-  3  Evidence locker       8  Report / export
-  4  Replay timeline       9  Save investigation
-  5  Link analysis        10  Load investigation
-  0  Exit
-Choice >
-```
-
-Choose **2** at launch to reach the Classic menu shown above, then **1** to investigate. For a short presentation, choose **10** and enter `Rehearsal.vcase`. Select **9** to save progress under a new name. Choose **8** to print or export the report. Saves and reports are plaintext.
-
-The console ZIP contains an unsigned Windows x64 build. It was cross-compiled with MinGW. The playthrough was tested on Linux. Windows runtime verification is pending.
-
-SHA-256 of the console ZIP
-
-```text
-c3aa0abd213e75f8ddb027420262b1d9b2a12c78fefc4886067136a7552b228d
-```
-
-### Plain text output
-
-Option 8 calls [`ReportGenerator::build`](Investigation.hpp). Here is the opening report.
-
-[![Plain report showing the 02:10 session, 02:34 transfer and open case status](docs/desktop/report.svg)](docs/desktop/report.svg)
-
-<details>
-<summary><strong>Reproduce the output with C++17</strong></summary>
-
-Save this standalone example as `Preview.cpp` beside `Investigation.hpp`. Compile it separately from the desktop and test programs.
-
-```cpp
-#include "Investigation.hpp"
-#include <iostream>
-
-int main() {
-    Investigation investigation;
-    std::wcout << ReportGenerator::build(investigation) << L'\n';
-}
-```
-
-From Visual Studio Developer PowerShell, run
-
-```powershell
-cl /std:c++17 /EHsc Preview.cpp
-.\Preview.exe
-```
-
-To see how collecting a new exhibit changes the report, add `investigation.collect(2);` before the output line. Index 2 adds **EV-03**, the USB attachment at 02:15, between the two opening records.
-
-</details>
-
-## Run the demo
-
-These steps launch the graphical desktop edition.
-
-1. Download the [demo ZIP](demo/findcrime-windows-x64.zip). If GitHub shows the file page, choose **Download raw file**.
-2. Extract the ZIP and open **findcrime.exe** on Windows 10 or 11 x64.
-3. Start fresh from **Overview**, or choose **Load case → Rehearsal.vcase** for a presentation with all records collected and the verdict still open.
-
-The app runs offline. You only need a USB drive for the optional vault. The included executable is an unsigned student build. Review the source or build locally if you prefer. The case logic has automated tests. Windows GUI and physical USB behavior still need hands-on verification.
-
-<details>
-<summary><strong>Verify the downloaded ZIP in PowerShell</strong></summary>
-
-Open PowerShell in the download folder and run the following command.
-
-```powershell
-Get-FileHash .\findcrime-windows-x64.zip -Algorithm SHA256
-```
-
-Expected SHA-256 for the packaged demo
-
-```text
-ed6d414284f7265a8c66e149703d429bd87b1ec3604a561ff1e69bbbb9a946a9
-```
-
-A matching hash checks that the downloaded bytes match this version. It does not authenticate the publisher.
-
-</details>
 
 ## Explore the workstation
 
@@ -249,7 +208,7 @@ The journal matches the organization field after trimming spaces. Spelling and c
 
 ## USB Vault
 
-The integrated **USB Vault** opens from the top toolbar. It creates an encrypted copy of a file and monitors the selected USB key while the viewer is open.
+Open **USB Vault** from the title screen, the case files or the Classic toolbar. It creates an encrypted copy of a file and monitors the selected USB key while the viewer is open.
 
 ```mermaid
 flowchart TD
@@ -283,36 +242,6 @@ flowchart TD
 
 </details>
 
-## Inside the project
-
-Follow **EV-11** from the interface to the report. Marker 03 selects the cameras. The workstation passes zero-based index 10 to `collect()`. The locker sets a bit. Later, `timeline()` sorts the collected IDs and the report asks each evidence object to analyze itself.
-
-```mermaid
-classDiagram
-    class Evidence {
-        <<abstract>>
-        +analyze() Text
-    }
-    Evidence <|-- LogEvidence
-    Evidence <|-- CameraEvidence
-    Evidence <|-- DocumentEvidence
-    Investigation *-- EvidenceLocker
-    Investigation *-- Suspect
-    Investigation *-- Evidence
-    ReportGenerator ..> Investigation
-```
-
-| OOP concept | Where to look | What it does |
-|---|---|---|
-| Abstraction and inheritance | [Evidence hierarchy](Investigation.hpp) | Three classes implement the same pure virtual operation. |
-| Runtime polymorphism | [ReportGenerator](Investigation.hpp) | Calling `analyze()` through an evidence reference produces a frame observation, document extract or log interpretation. |
-| Encapsulation | [Investigation](Investigation.hpp) | The case prevents citations for uncollected exhibits and validates save data. |
-| Composition and ownership | [EvidenceLocker and Investigation](Investigation.hpp) | The case owns suspects, locker and dynamically allocated evidence through `unique_ptr`. |
-| Operator overloading | [Evidence comparison](Investigation.hpp) | The less-than operator sorts fixed-width day and time values within the case month. |
-| Static state | [Case counter](Investigation.hpp) | A process-local counter tracks solved cases. Repeating a verdict on a closed case leaves it unchanged. |
-| Resource cleanup | [Vault classes](vault.hpp) | Destructors release Windows handles and clear sensitive buffers. |
-| Windows events | [Desktop](Desktop.cpp) and [Vault window](VaultWindow.cpp) | Native Win32 and GDI handle drawing, file dialogs, clicks and USB events. |
-
 ## Build and test
 
 <details>
@@ -327,7 +256,7 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\findcrime.exe
 ```
 
-[CMakeLists.txt](CMakeLists.txt) builds separate targets for the desktop, console and tests. Choose **findcrime-console** in Visual Studio for terminal play or **FINDCRIME** for the GUI. To compile only the terminal game from Developer PowerShell, run `cl /std:c++17 /EHsc Console.cpp /Fe:findcrime-console.exe` from the source directory.
+[CMakeLists.txt](CMakeLists.txt) builds separate targets for the desktop, console and tests. Choose **findcrime-console** in Visual Studio for terminal play or **findcrime** for the GUI. To compile only the terminal game from Developer PowerShell, run `cl /std:c++17 /EHsc Console.cpp /Fe:findcrime-console.exe` from the source directory.
 
 </details>
 
@@ -351,4 +280,4 @@ Developed as a C++ OOP lab project by [Badarulnisa](https://github.com/Badarulni
 
 The Windows USB module adapts the workflow of [Muhammad Mubeen’s USB Hardware Lock](https://github.com/Muhammad-Mubeen045/USB-HARDWARE-LOCK). The [original MIT notice](LICENSE) is included.
 
-[Return to the top](#findcrime)
+[Return to the opening](#start-the-investigation)

@@ -1,5 +1,7 @@
 #pragma once
 #include "Story.hpp"
+#include "Interviews.hpp"
+#include <algorithm>
 #include <bitset>
 #include <cctype>
 #include <filesystem>
@@ -73,6 +75,65 @@ class Campaign
             c.opening = handoff() + "\n\n" + c.opening;
         return c;
     }
+    const Progress &progress() const
+    {
+        return history[std::min(part, 19)];
+    }
+    const Briefing &guide() const
+    {
+        return briefings[std::min(part, 19)];
+    }
+    int difficulty() const
+    {
+        return mode;
+    }
+    int waiting() const
+    {
+        return std::max(0, progress().job - minutes);
+    }
+    bool canTest() const
+    {
+        for (const char *n = guide().sources; *n; ++n)
+            if (!progress().has(*n - '0'))
+                return false;
+        return true;
+    }
+    bool interviewed() const
+    {
+        return part == 1 ? (progress().pressed & 1) != 0 : progress().pressed != 0;
+    }
+    string lastDecision() const
+    {
+        if (!part)
+            return {};
+        auto prior = scene(part - 1, choices);
+        return (choices & (1 << (part - 1))) ? prior.left : prior.right;
+    }
+    string lead() const
+    {
+        auto &p = progress();
+        if (done())
+            return "Review the trail or export your final report.";
+        if (p.filed)
+            return "Your finding stands. Choose what happens next.";
+        if (!p.seen)
+            return part == 0 ? "Start with PC-04. Did anyone sign in after Ali left?"
+                             : "Inspect a record at the scene. Read the source before deciding.";
+        if (!interviewed())
+        {
+            if (part == 1)
+                return "Ask Sara about her return. Find a record that places her at the desk.";
+            if (!p.talk)
+                return "Interview a witness. Show a record that tests their account.";
+            return "Compare a witness's claim with a record. Look for a change in testimony.";
+        }
+        if (!p.solved)
+            return canTest() ? "Open the analysis bench. Use the records to answer its question."
+                             : "Visit the analysis bench to collect the source records.";
+        if (!p.has(current().a) || !p.has(current().b))
+            return "A piece of evidence is still missing. Inspect more records at the scene.";
+        return "Build a finding. Choose a theory and link two records that prove it.";
+    }
     string handoff() const
     {
         if (!(choices & 8))
@@ -126,7 +187,7 @@ class Campaign
         auto &p = history[part];
         auto c = current();
         o << "\n"
-          << c.title << "  |  Records " << std::bitset<6>(p.seen).count() << "/6   Challenge "
+          << c.title << "  |  Records " << std::bitset<6>(p.seen).count() << "/6   Follow-up "
           << (p.pressed ? "done" : "pending") << "   Puzzle " << (p.solved ? "done" : "pending")
           << "   Hints " << (mode == 0 ? "unlimited" : to_string(3 - mode - int(p.hints)));
         if (p.job > 0)
@@ -205,7 +266,8 @@ class Campaign
         auto c = current();
         auto &p = history[part];
         if (cmd == "B")
-            return c.opening;
+            return string(guide().place) + "\n" + c.opening + "\n\nQUESTION / " + guide().goal + "\n" +
+                   lead();
         if (cmd == "M")
         {
             if (part == 0)
@@ -242,20 +304,27 @@ class Campaign
         {
             int i = cmd[0] - '7', flag = 1 << i;
             auto &w = c.people[i];
+            auto &interview = guide().witnesses[i];
+            string exchange = string("Zain / ") + interview.question + "\n" + w.name + " / " + w.first;
             if (!(p.talk & flag))
             {
                 p.talk |= flag;
-                return spend(5, w.name + ": " + w.first +
-                                    "\nChoose a record to challenge this account. Type " + cmd +
+                return spend(5, exchange + "\nShow an inspected record with " + cmd +
                                     " followed by its number.");
             }
             if (!(in >> extra))
-                return w.name + ": " + w.first + "\nPresent a record with " + cmd +
-                       " followed by its number.";
+                return exchange + ((p.pressed & flag) ? "\nFOLLOW-UP / " + w.reply
+                                                      : "\nShow an inspected record with " + cmd +
+                                                            " followed by its number.");
             if (extra.size() != 1 || !p.has(extra[0] - '0'))
                 return "Inspect that record first.";
             if (extra != to_string(w.proof))
-                return spend(1, w.name + ": 'How does that contradict what I just said?'");
+            {
+                auto response = interview.reaction[extra[0] - '1'];
+                return spend(
+                    1, w.name + " / " + string(response ? response : "Let's review my statement.") +
+                           ((p.pressed & flag) ? "\n\nEarlier correction on file / " + w.reply : ""));
+            }
             bool fresh = !(p.pressed & flag);
             p.pressed |= flag;
             string memory;
@@ -288,14 +357,24 @@ class Campaign
         if (cmd == "H")
         {
             if (p.filed)
-                return "Ayesha: Use D to see your choices.";
+                return "Ayesha: The finding stands. Review the two decisions before moving on.";
             if (mode && p.hints >= unsigned(3 - mode))
-                return "Hint allowance used. Review the records with R.";
-            string hint = c.hints[std::min(2u, p.hints)];
+                return "Hint allowance used. Revisit the records in the case report.";
+            string hint;
+            if (!p.hints)
+                hint = c.hints[0];
+            else if (p.hints == 1)
+                hint = guide().method;
+            else if (!interviewed())
+                hint = "Show " + c.people[0].name + " the record titled " +
+                       c.records[c.people[0].proof - 1].title + ".";
+            else if (!p.solved)
+                hint = "The result is " + c.answer + ". " + c.why;
+            else
+                hint = "Compare " + c.records[c.a - 1].title + " with " + c.records[c.b - 1].title +
+                       ". Which claim do both support?";
             if (p.hints < 3)
                 p.hints++;
-            if (!(p.pressed & 1) && mode == 0 && p.hints == 3)
-                hint += " Try witness 7 with record " + to_string(c.people[0].proof) + ".";
             return "Ayesha: " + hint;
         }
         if (cmd == "P")
@@ -304,11 +383,12 @@ class Campaign
                 return c.why;
             if (!(in >> extra))
                 return c.question + "\nType P followed by the answer.";
-            if (upper(extra) != c.answer)
+            string trailing;
+            if (upper(extra) != c.answer || (in >> trailing))
             {
                 if (p.errors < 999)
                     p.errors++;
-                return spend(2, "Recheck the source records. " + c.question);
+                return spend(2, string("Recheck the source records. ") + guide().method);
             }
             p.solved = true;
             return spend(2, "ANALYSIS VERIFIED / " + c.why);
@@ -332,7 +412,29 @@ class Campaign
             {
                 if (p.errors < 999)
                     p.errors++;
-                return spend(3, "Review required. " + c.objective);
+                string feedback;
+                if (theory != c.finding)
+                {
+                    if (part == 0)
+                        feedback = theory == 1 ? "An account name cannot tell you who was at the "
+                                                 "keyboard. Was a password entered?"
+                                               : "What destination does the copy receipt name?";
+                    else if (part == 1)
+                        feedback =
+                            "A camera can place someone at a computer. Can it prove who made the plan?";
+                    else
+                        feedback =
+                            string(guide().goal) +
+                            " Check whether the records actually support every word of that theory. " +
+                            c.hints[0];
+                }
+                else
+                {
+                    int missing = (a == c.a || b == c.a) ? c.b : c.a;
+                    feedback = "Your claim needs a stronger link. Compare your pair with " +
+                               c.records[missing - 1].title + ".";
+                }
+                return spend(3, "Review required. " + feedback);
             }
             p.filed = true;
             return spend(1, "FINDING ACCEPTED\n" + c.conclusion + "\n" + c.decision + "\nD 1  " +
@@ -349,7 +451,7 @@ class Campaign
             part++;
             minutes = std::min(1000000, minutes + 5);
             return "DECISION RECORDED / " + (extra == "1" ? c.left : c.right) + "\n\n" +
-                   (done() ? turn("END") : current().opening);
+                   (done() ? turn("END") : turn("B"));
         }
         return "Enter ? for commands.";
     }

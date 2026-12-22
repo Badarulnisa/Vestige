@@ -1,4 +1,4 @@
-For The Black Ledger, use Story campaign in the toolbar and see PLAY.txt.
+The Black Ledger opens first. Select Classic & forensic tools for this walkthrough.
 The walkthrough below applies to Classic and contains spoilers.
 
 FINDCRIME   /   DIGITAL FORENSICS WORKSTATION
@@ -81,4 +81,4 @@ Run build/Release/findcrime.exe for the GUI or build/Release/findcrime-console.e
 for terminal play. Tests.cpp has a separate main function.
 Do not compile it into the desktop executable. Non-Windows systems
 build the console and case tests. Supplied GUI binary cross-compiled
-using Zig 0.13.0. Windows GUI and hardware acceptance tests pending.
+for x64. Windows GUI and hardware acceptance tests pending.

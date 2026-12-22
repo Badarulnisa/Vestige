@@ -42,6 +42,23 @@ class Session
 #endif
         return fs::current_path() / "Ledger";
     }
+    const Campaign &game() const
+    {
+        return campaign;
+    }
+    const string &response() const
+    {
+        return message;
+    }
+    bool playing() const
+    {
+        return active;
+    }
+    bool saved(int id) const
+    {
+        std::error_code ec;
+        return fs::is_regular_file(slot(id), ec);
+    }
     string screen() const
     {
         if (!active)
