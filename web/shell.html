@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindCrime · The Black Ledger</title>
+<style>html,body{margin:0;height:100%;background:#090f16;overflow:hidden}canvas{display:block;touch-action:manipulation}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let cw=10,ch=20,ready=false;
+const hex=n=>'#'+n.toString(16).padStart(6,'0');
+function draw(){
+  if(!ready)return;
+  const W=innerWidth,H=innerHeight,r=devicePixelRatio||1;
+  cw=Math.max(5,Math.min(13,Math.floor(W/90)||5,Math.floor(W/68)||5));
+  ch=Math.max(10,Math.min(28,Math.floor(H/31),cw*2+2));
+  c.width=W*r;c.height=H*r;c.style.width=W+'px';c.style.height=H+'px';
+  g.setTransform(r,0,0,r,0,0);g.textBaseline='middle';
+  g.fillStyle='#090f16';g.fillRect(0,0,W,H);
+  const list=JSON.parse(Module.UTF8ToString(Module._frame(Math.floor(W/cw),Math.floor(H/ch))));
+  for(const [x,y,w,h,bg,fg,text,bold] of list){
+    g.fillStyle=hex(bg);g.fillRect(x*cw,y*ch,w*cw,h*ch);
+    if(!text)continue;
+    g.fillStyle=hex(fg);
+    g.font=(bold?'bold ':'')+Math.min(ch-4,Math.round(cw*1.65))+'px Consolas,Menlo,monospace';
+    [...text].forEach((t,i)=>g.fillText(t,(x+i)*cw,(y+.5)*ch,cw));
+  }
+}
+function save(){Module.FS.syncfs(false,e=>e&&console.error(e));}
+function done(extra){if(extra)alert('This tool is only in the Windows download.');draw();save();}
+const cell=e=>[Math.floor(e.clientX/cw),Math.floor(e.clientY/ch)];
+c.onclick=e=>ready&&done(Module._click(...cell(e)));
+c.onmousemove=e=>{if(ready)c.style.cursor=Module._over(...cell(e))?'pointer':'default';};
+c.onwheel=e=>{if(ready){Module._page(Math.sign(e.deltaY));draw();}};
+onkeydown=e=>{
+  if(!ready||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(k==='ArrowUp'||k==='ArrowLeft')Module._arrow(-1);
+  else if(k==='ArrowDown'||k==='ArrowRight'||k==='Tab')Module._arrow(1);
+  else if(k==='PageUp')Module._page(-1);
+  else if(k==='PageDown')Module._page(1);
+  else if(k==='Enter'){if(e.repeat)return;e.preventDefault();return done(Module._go(0));}
+  else if(k==='Escape'){e.preventDefault();return done(Module._go(1));}
+  else if(k==='Backspace')Module._key(8);
+  else if(k.length===1)Module._key(k.charCodeAt(0));
+  else return;
+  e.preventDefault();draw();
+};
+onresize=draw;
+var Module={
+  preRun:[()=>{Module.FS.mkdir('/save');Module.FS.mount(Module.FS.filesystems.IDBFS,{},'/save');
+    Module.addRunDependency('saves');Module.FS.syncfs(true,()=>Module.removeRunDependency('saves'));}],
+  onRuntimeInitialized(){ready=true;draw();}
+};
+</script>
+{{{ SCRIPT }}}
+</body></html>

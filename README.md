@@ -8,6 +8,46 @@ You play **Zain Mirza**, the investigator called to Nexora Technologies. A restr
 
 ![The investigation desk, showing the question, Zain's briefing and the next move](docs/campaign/briefing.png)
 
+## Play now
+
+### [▶ Play the graphical version in your browser](https://badarulnisa.github.io/findcrime/)
+
+No download or install. The USB Vault and Classic investigation need the downloads below.
+
+On Windows x64, open **PowerShell**, press the copy button at the top right of one block, paste it and press Enter. It downloads the game and starts it. No compiler needed.
+
+### Terminal version
+
+```powershell
+$dir = "$HOME\Downloads\FindCrime-Console"
+Invoke-WebRequest "https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-console-x64.zip" -OutFile "$dir.zip" -UseBasicParsing
+Expand-Archive "$dir.zip" -DestinationPath $dir -Force
+& "$dir\findcrime-console.exe"
+```
+
+### Graphical version
+
+```powershell
+$dir = "$HOME\Downloads\FindCrime-Desktop"
+Invoke-WebRequest "https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-windows-x64.zip" -OutFile "$dir.zip" -UseBasicParsing
+Expand-Archive "$dir.zip" -DestinationPath $dir -Force
+& "$dir\findcrime.exe"
+```
+
+Prefer clicking? Download the [terminal ZIP](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-console-x64.zip) or the [graphical ZIP](https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-windows-x64.zip), extract it and open the `.exe`. These are unsigned student builds, so Windows may show a warning.
+
+### Linux or macOS (terminal version)
+
+Needs Git, CMake and a C++17 compiler.
+
+```sh
+git clone https://github.com/Badarulnisa/findcrime.git
+cd findcrime
+cmake -S . -B build
+cmake --build build
+./build/findcrime-console
+```
+
 ## Start the investigation
 
 1. **Extract** the Windows ZIP. Open `findcrime-console.exe` or `findcrime.exe`. Both open the campaign. You can run the downloads without installing a compiler.
@@ -64,18 +104,6 @@ One offline story spans **five acts, twenty chapters and six endings**. You can 
 The campaign still reads older saves under `%LOCALAPPDATA%\Vestige\Ledger` on Windows and `~/.vestige/ledger` on Linux. Close one edition before switching. Reports and saves are plain text. For the original line interface run `.\findcrime-console.exe --plain`. Use Windows Terminal if your IDE's output pane only accepts line input. The interactive console needs at least 68 columns and 20 rows.
 
 The two ZIPs contain unsigned student builds. The campaign, layouts and terminal playthrough were tested on Linux. Windows interaction and physical USB behavior still need verification on a Windows machine.
-
-<details>
-<summary>Download and run the console from PowerShell</summary>
-
-```powershell
-$folder = Join-Path $HOME "Downloads\FindCrime-Story"
-Invoke-WebRequest "https://github.com/Badarulnisa/findcrime/raw/refs/heads/main/demo/findcrime-console-x64.zip" -OutFile "$folder.zip"
-Expand-Archive -LiteralPath "$folder.zip" -DestinationPath $folder -Force
-& "$folder\findcrime-console.exe"
-```
-
-</details>
 
 <details>
 <summary>Verify a downloaded ZIP in PowerShell</summary>
